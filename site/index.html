@@ -4,98 +4,189 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning How to Learn Labs</title>
-<meta name="description" content="Four labs for the Learning How to Learn course at Newton School of Technology. Measure your own attention, working memory and thinking.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Nine labs for the Learning How to Learn course at Newton School of Technology. Measure your own attention, working memory and thinking.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Mona Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/mona-sans.woff2') format('woff2')}
+
+/* Tokens from Newton School's grauity design system (github.com/Newton-School/grauity):
+   the two colour ramps this page uses, then the light and dark semantic tokens. */
 :root{
   color-scheme:light;
-  --ground:#E2E5E9; --surface:#F5F6F8; --ink:#151C2A; --ink-2:#3B4457; --muted:#697187;
-  --hairline:rgba(21,28,42,.13); --red:#C2301C; --gilt:#A38348; --focus-ring:#2F5FB3;
+  --neutral-0:#FFFFFF; --neutral-100:#F6F7F9; --neutral-200:#EDEFF3; --neutral-300:#E1E5EA; --neutral-400:#C9CFD9; --neutral-500:#B2B9C7;
+  --neutral-600:#8C95A6; --neutral-700:#5B6271; --neutral-750:#30363D; --neutral-800:#23282F; --neutral-900:#16191D; --neutral-1000:#0B0C0E;
+  --brand-0:#E5F1FF; --brand-300:#61A8FF; --brand-400:#2989FF; --brand-500:#0673F9; --brand-800:#003270; --brand-900:#002452;
+  --font-family:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg-subtle-primary-default:var(--neutral-0); --bg-subtle-primary-hover:var(--neutral-100);
+  --bg-subtle-secondary-default:var(--neutral-100); --bg-subtle-tertiary-default:var(--neutral-200);
+  --bg-subtle-brand-default:var(--brand-0); --bg-emphasis-brand-default:var(--brand-500);
+  --text-emphasis-primary-default:var(--neutral-900); --text-emphasis-secondary-default:var(--neutral-700);
+  --text-emphasis-brand-default:var(--brand-500); --text-emphasis-white-default:var(--neutral-0);
+  --border-subtle-primary-default:var(--neutral-300); --border-moderate-primary-default:var(--neutral-400);
+  --border-subtle-brand-default:var(--brand-300); --border-emphasis-brand-default:var(--brand-500);
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
+  :root{
     color-scheme:dark;
-    --ground:#0C111A; --surface:#141B27; --ink:#E5E8ED; --ink-2:#C4CAD5; --muted:#8C95A8;
-    --hairline:rgba(229,232,237,.13); --red:#E8482F; --gilt:#CDA86E; --focus-ring:#7FA6F0;
+    --bg-subtle-primary-default:var(--neutral-1000); --bg-subtle-primary-hover:var(--neutral-900);
+    --bg-subtle-secondary-default:var(--neutral-900); --bg-subtle-tertiary-default:var(--neutral-800);
+    --bg-subtle-brand-default:var(--brand-900); --bg-emphasis-brand-default:var(--brand-500);
+    --text-emphasis-primary-default:var(--neutral-0); --text-emphasis-secondary-default:var(--neutral-500);
+    --text-emphasis-brand-default:var(--brand-300); --text-emphasis-white-default:var(--neutral-0);
+    --border-subtle-primary-default:var(--neutral-750); --border-moderate-primary-default:var(--neutral-750);
+    --border-subtle-brand-default:var(--brand-800); --border-emphasis-brand-default:var(--brand-300);
   }
 }
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --ground:#0C111A; --surface:#141B27; --ink:#E5E8ED; --ink-2:#C4CAD5; --muted:#8C95A8;
-  --hairline:rgba(229,232,237,.13); --red:#E8482F; --gilt:#CDA86E; --focus-ring:#7FA6F0;
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:var(--bg-subtle-primary-default);color:var(--text-emphasis-primary-default);
+  font-family:var(--font-family);font-size:16px;line-height:26px;font-weight:450;letter-spacing:.1px;
+  -webkit-font-smoothing:antialiased;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 Jost,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 16px 64px}
-.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 12px}
-h1{font:600 clamp(34px,7vw,52px)/1.1 "Bodoni Moda",Georgia,serif;margin:0 0 16px}
-.lead{color:var(--ink-2);margin:0 0 36px;max-width:60ch}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-a.lab{display:block;background:var(--surface);border:1px solid var(--hairline);border-left:3px solid var(--gilt);
-  border-radius:10px;padding:20px 22px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-a.lab:hover{border-left-color:var(--red);transform:translateY(-1px)}
-a.lab:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
-.lab h2{font:600 24px/1.2 "Bodoni Moda",Georgia,serif;margin:0 0 4px}
-.lab .when{font-size:14px;color:var(--muted);margin:0 0 8px}
-.lab p{margin:0;color:var(--ink-2)}
-footer{margin-top:40px;font-size:14px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--brand-300);outline-offset:2px}
+
+/* header */
+.crown{
+  position:sticky;top:0;z-index:20;background:var(--bg-subtle-primary-default);
+  border-bottom:1px solid var(--border-subtle-primary-default);padding:12px clamp(16px,4vw,40px);
+}
+.crown-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--bg-emphasis-brand-default);display:grid;grid-template-columns:7px 7px;gap:3px;place-content:center;flex:none}
+.brand-mark i{display:block;width:7px;height:7px;border-radius:2px;background:var(--text-emphasis-white-default)}
+.brand-mark i:nth-child(2),.brand-mark i:nth-child(3){opacity:.55}
+.brand-name{font-size:16px;line-height:20px;font-weight:550}
+.school{font-size:12px;line-height:18px;color:var(--text-emphasis-secondary-default);text-align:right}
+
+main{max-width:1160px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,4vw,40px) 80px}
+
+/* hero */
+.overline{font-size:11px;line-height:16px;font-weight:550;letter-spacing:2px;text-transform:uppercase;color:var(--text-emphasis-brand-default);margin:0 0 16px}
+h1{font-size:clamp(28px,5.2vw,52px);line-height:1.23;font-weight:550;letter-spacing:0;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:18px;line-height:28px;color:var(--text-emphasis-secondary-default);margin:0;max-width:62ch}
+
+/* lab cards */
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:56px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle-primary-default)}
+h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
+.section-title span{font-size:14px;line-height:22px;color:var(--text-emphasis-secondary-default)}
+.labs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lab{
+  display:flex;flex-direction:column;gap:8px;height:100%;padding:20px;border-radius:12px;color:inherit;text-decoration:none;
+  background:var(--bg-subtle-secondary-default);border:1px solid var(--border-subtle-primary-default);
+  transition:border-color .2s ease-in-out,background-color .2s ease-in-out;
+}
+.lab:hover{border-color:var(--border-subtle-brand-default);background:var(--bg-subtle-brand-default)}
+.lab .when{
+  width:fit-content;margin:0 0 4px;padding:3px 6px;border-radius:4px;font-size:12px;line-height:120%;font-weight:550;letter-spacing:.4px;
+  background:var(--bg-subtle-brand-default);color:var(--text-emphasis-brand-default);
+}
+.lab:hover .when{background:var(--bg-subtle-primary-default)}
+.lab h3{font-size:20px;line-height:24px;font-weight:550;letter-spacing:.1px;margin:0}
+.lab .also{margin:0;font-size:12px;line-height:18px;color:var(--text-emphasis-secondary-default)}
+.lab .what{margin:0;font-size:14px;line-height:22px;color:var(--text-emphasis-secondary-default);flex:1}
+.lab .open{margin-top:8px;font-size:14px;line-height:22px;font-weight:550;letter-spacing:.4px;color:var(--text-emphasis-brand-default)}
+
+/* closing note: grauity alert, outlined */
+.note{
+  margin:40px 0 0;padding:12px;border-radius:8px;font-size:14px;line-height:160%;
+  background:var(--bg-subtle-brand-default);border:1px solid var(--border-subtle-brand-default);color:var(--text-emphasis-primary-default);
+}
+
+@media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.labs{grid-template-columns:1fr}.school{display:none}.section-title{margin-top:40px}}
+@media (prefers-reduced-motion:reduce){.lab{transition:none}}
 </style>
 </head>
 <body>
+<header class="crown">
+  <div class="crown-in">
+    <a class="brand" href="./" aria-label="Learning How to Learn Labs home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">Learning How to Learn Labs</span>
+    </a>
+    <span class="school">Newton School of Technology</span>
+  </div>
+</header>
 <main>
-  <p class="kicker">Learning How to Learn · Newton School of Technology</p>
+  <p class="overline">Learning How to Learn · Newton School of Technology</p>
   <h1>Labs for your own head</h1>
   <p class="lead">Each lab is a set of small tests you run on yourself. Pick the one your lecture asks for. Do it alone, in a quiet place, and write down your score out of 100. Bring it to class.</p>
-  <ol>
+
+  <div class="section-title">
+    <h2>The labs</h2>
+    <span>Nine labs, in the order of the lectures</span>
+  </div>
+  <ol class="labs">
     <li><a class="lab" href="attention-lab.html">
-      <h2>Attention Lab</h2>
-      <p class="when">Lecture 4 · also Lecture 5, activities 1 and 2</p>
-      <p>How long can you stay on one thing? Measure it four ways: focus stretches, lapses, how steady your reactions are, and how steady your timing is.</p>
+      <p class="when">Lecture 4</p>
+      <h3>Attention Lab</h3>
+      <p class="also">Also Lecture 5, activities 1 and 2</p>
+      <p class="what">How long can you stay on one thing? Measure it four ways: focus stretches, lapses, how steady your reactions are, and how steady your timing is.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
     <li><a class="lab" href="disturbance-lab.html">
-      <h2>Disturbance Lab</h2>
-      <p class="when">Lecture 5 · slide 7, Remember Seven Digits While I Ruin It</p>
-      <p>Remember seven digits under four kinds of sound: silence, loud steady noise, a quiet voice reading numbers, and your own voice kept busy. See what each sound costs you.</p>
+      <p class="when">Lecture 5</p>
+      <h3>Disturbance Lab</h3>
+      <p class="also">Slide 7, Remember Seven Digits While I Ruin It</p>
+      <p class="what">Remember seven digits under four kinds of sound: silence, loud steady noise, a quiet voice reading numbers, and your own voice kept busy. See what each sound costs you.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
     <li><a class="lab" href="working-memory-lab.html">
-      <h2>Working Memory Lab</h2>
-      <p class="when">Lecture 5 · The Desk and the Library</p>
-      <p>How many things can your working memory hold? Find out, then see what happens when it also has to work, how far chunks stretch it, and how fast it empties.</p>
+      <p class="when">Lecture 5</p>
+      <h3>Working Memory Lab</h3>
+      <p class="also">The Desk and the Library</p>
+      <p class="what">How many things can your working memory hold? Find out, then see what happens when it also has to work, how far chunks stretch it, and how fast it empties.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
     <li><a class="lab" href="thinking-fast-and-slow-lab.html">
-      <h2>Thinking, Fast and Slow Lab</h2>
-      <p class="when">Lecture 5 · slide 9, and homework</p>
-      <p>Fourteen small experiments from Kahneman's book. At each one, find out whether your fast System 1 got its way. About thirty minutes for all of them.</p>
+      <p class="when">Lecture 5</p>
+      <h3>Thinking, Fast and Slow Lab</h3>
+      <p class="also">Slide 9, and homework</p>
+      <p class="what">Fourteen small experiments from Kahneman's book. At each one, find out whether your fast System 1 got its way. About thirty minutes for all of them.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
     <li><a class="lab" href="expert-novice-lab.html">
-      <h2>Expert and Novice Lab</h2>
-      <p class="when">Lecture 6 · Chunking</p>
-      <p>Two experiments to do on yourself. Sort 24 physics problems into piles, then look at a chess board for five seconds and put the pieces back. See how you did it, and how experts do it.</p>
+      <p class="when">Lecture 6</p>
+      <h3>Expert and Novice Lab</h3>
+      <p class="also">Chunking</p>
+      <p class="what">Two experiments to do on yourself. Sort 24 physics problems into piles, then look at a chess board for five seconds and put the pieces back. See how you did it, and how experts do it.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
     <li><a class="lab" href="derivation-lab.html">
-      <h2>Derivation Lab</h2>
-      <p class="when">Lecture 6 · Chunking</p>
-      <p>A few lines of algebra come on the screen for five seconds. Then you put the symbols back, line by line. Do it four times and see how much you got back each time. About eight minutes.</p>
+      <p class="when">Lecture 6</p>
+      <h3>Derivation Lab</h3>
+      <p class="also">Chunking</p>
+      <p class="what">A few lines of algebra come on the screen for five seconds. Then you put the symbols back, line by line. Do it four times and see how much you got back each time. About eight minutes.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
     <li><a class="lab" href="how-the-mind-learns-lab.html">
-      <h2>How the Mind Learns Lab</h2>
-      <p class="when">Lecture 12 · How Our Mind Learns, Lecture 6 · Chunking, and homework</p>
-      <p>Forty-two small experiments from all ten chapters of Daniel Willingham's book Why Don't Students Like School? Read a sentence written in numbers, remember twenty letters, solve a puzzle about a candle, and see what your own mind does. Do one chapter at a time. A chapter takes ten to fifteen minutes.</p>
+      <p class="when">Lecture 12</p>
+      <h3>How the Mind Learns Lab</h3>
+      <p class="also">How Our Mind Learns, Lecture 6 · Chunking, and homework</p>
+      <p class="what">Forty-two small experiments from all ten chapters of Daniel Willingham's book Why Don't Students Like School? Read a sentence written in numbers, remember twenty letters, solve a puzzle about a candle, and see what your own mind does. Do one chapter at a time. A chapter takes ten to fifteen minutes.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
     <li><a class="lab" href="replicated-experiments-lab.html">
-      <h2>Replicated Experiments Lab</h2>
-      <p class="when">Any lecture on memory or attention, and homework</p>
-      <p>Fourteen famous experiments that gave the same result every time other laboratories ran them again. Each one is a short game: catch two numbers in a stream of letters, find the orange T, spot the word that was never shown. Then the page draws your result next to the published one. A part takes about twenty minutes.</p>
+      <p class="when">Any lecture on memory or attention</p>
+      <h3>Replicated Experiments Lab</h3>
+      <p class="also">And homework</p>
+      <p class="what">Fourteen famous experiments that gave the same result every time other laboratories ran them again. Each one is a short game: catch two numbers in a stream of letters, find the orange T, spot the word that was never shown. Then the page draws your result next to the published one. A part takes about twenty minutes.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
     <li><a class="lab" href="study-lab/">
-      <h2>Study Lab</h2>
-      <p class="when">Lectures 6, 7 and 8 · Chunking, Retrieval, Spacing · and for your own subjects</p>
-      <p>Does the way of studying that feels better work better? Four activities measure it on your own memory: mixed or blocked, reread or recall, cram or space, and a mixed problem set. Then flashcards and mnemonics for your real subjects.</p>
+      <p class="when">Lectures 6, 7 and 8</p>
+      <h3>Study Lab</h3>
+      <p class="also">Chunking, Retrieval, Spacing · and for your own subjects</p>
+      <p class="what">Does the way of studying that feels better work better? Four activities measure it on your own memory: mixed or blocked, reread or recall, cram or space, and a mixed problem set. Then flashcards and mnemonics for your real subjects.</p>
+      <span class="open">Open the lab →</span>
     </a></li>
   </ol>
-  <footer>Your results stay on your own phone or laptop. Nothing is sent anywhere. Each lab can export your results as a file.</footer>
+
+  <p class="note">Your results stay on your own phone or laptop. Nothing is sent anywhere. Each lab can export your results as a file.</p>
 </main>
 </body>
 </html>

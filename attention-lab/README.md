@@ -18,7 +18,7 @@ So the lab gives four numbers, not one. It also says what the popular numbers ar
 
 ## What the student does
 
-1. **Count the seconds (the clock).** A real analog watch. The student watches the red second hand and keeps a silent count from zero. At surprise checkpoints (every 45 to 110 s by default, plus one at the end) the dial vanishes and they type their count. Pressing **D** the moment they notice their mind has wandered records a *self-caught drift* and restarts the count. Leaving the tab also counts as a drift. A second mode turns the dial into a Mackworth clock: a lone pointer steps once a second and now and then skips a step; the student presses Space when they see it.
+1. **Count the seconds (the clock).** A real analog watch. The student watches the blue second hand and keeps a silent count from zero. At surprise checkpoints (every 45 to 110 s by default, plus one at the end) the dial vanishes and they type their count. Pressing **D** the moment they notice their mind has wandered records a *self-caught drift* and restarts the count. Leaving the tab also counts as a drift. A second mode turns the dial into a Mackworth clock: a lone pointer steps once a second and now and then skips a step; the student presses Space when they see it.
 2. **Press for every digit except 3 (SART).** Digits 1 to 9 flash for 250 ms with a 900 ms mask, in five random sizes. Press for every digit except 3. 18 practice digits with feedback, then 225 (or 90) scored digits with none. The instructions say to favour accuracy over speed.
 3. **Stop the counter (PVT-B).** After a random 1 to 4 s wait measured from the previous response, a millisecond counter starts; stop it as fast as possible. 3 minutes; lapses are responses over 355 ms. The 10-minute standard form uses 2 to 10 s waits and 500 ms.
 4. **Tap on the beat (MRT).** A tone every 1.3 s; tap on every tone. The spread of tap-to-beat offsets (jitter) rises in the seconds before people report that their mind wandered.
@@ -75,7 +75,7 @@ Headline figures per instrument:
 - Metronome tones are scheduled on the Web Audio clock a third of a second ahead, so the audio thread keeps time even if the page hiccups.
 - Checkpoint prompts hide the dial instantly, so the count cannot be read off the face. Counting restarts after each checkpoint or drift so that each interval is an independent measurement and any lost checkpoint is, by construction, a lapse the student did not catch.
 - Tab switches are detected via the Page Visibility API; the run pauses, records a drift, and restarts the count.
-- Fonts (Bodoni Moda, Jost) are embedded as base64 so the page looks the same offline.
+- The font (Mona Sans) is embedded as base64 so the page looks the same offline. Colours, type sizes and components follow Newton School's grauity design system.
 
 ## The research behind it (checked 13 September 2026)
 
