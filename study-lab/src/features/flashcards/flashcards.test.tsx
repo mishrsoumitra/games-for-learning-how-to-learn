@@ -40,8 +40,9 @@ describe('flashcards', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Add these cards' }));
     await waitFor(() => expect(cards.all()).toHaveLength(3));
-    expect(screen.getByText('Added 2 cards.')).toBeInTheDocument();
-    expect(screen.getByText('3 cards')).toBeInTheDocument();
+    // The store holds the cards before the page has drawn again, so wait for the text.
+    expect(await screen.findByText('Added 2 cards.')).toBeInTheDocument();
+    expect(await screen.findByText('3 cards')).toBeInTheDocument();
   });
 
   it('reviews a due card: type, reveal, grade, and the card is rescheduled', async () => {
