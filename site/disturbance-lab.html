@@ -1897,6 +1897,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && Run
 window.addEventListener('beforeunload', () => { if (Run.active) Run.active.abort(undefined, { navigate: false }); });
 
 Results.migrate();
+/* Every view has its own address: this page with #name at the end (the names are in VIEWS). */
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (!Run.active && VIEWS.includes(h) && h !== currentView) go(h); });
 go(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
 </script>
 </body>

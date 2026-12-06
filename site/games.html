@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A link for every game · Learning How to Learn Labs</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath transform='translate(6.155 2)' fill-rule='evenodd' clip-rule='evenodd' d='M3.42083 0H14.3964V3.15592H3.42083V7.66437L7.09399 7.66437H9.56716C11.8618 7.66437 13.9815 8.43367 15.695 9.73482L22.1014 3.15592H17.0306V0H24.2745H27.3477V3.15592V10.5949H24.2745V5.38749L17.8681 11.9664C19.1351 13.726 19.8842 15.9028 19.8842 18.2592V26.1855L19.8842 30.8681C22.5413 28.9275 24.2745 25.7398 24.2745 22.1365V13.2999H27.3477V22.1365C27.3477 29.7931 21.3035 36 13.8477 36C6.39181 36 0.347656 29.7931 0.347656 22.1365V3.15592V0H3.42083ZM3.42083 22.1365V10.8203H7.09399H9.56716C13.5679 10.8203 16.8111 14.1508 16.8111 18.2592L16.8111 26.1855L16.8111 32.4054C15.8717 32.6909 14.8771 32.8441 13.8477 32.8441C8.08908 32.8441 3.42083 28.0501 3.42083 22.1365Z' fill='%230673F9'/%3E%3C/svg%3E">
+<meta name="description" content="Every game in the Learning How to Learn labs has its own link. Copy the link of the game you want and share it with your class.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Mona Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/mona-sans.woff2') format('woff2')}
+
+/* Tokens from Newton School's grauity design system (github.com/Newton-School/grauity):
+   the two colour ramps this page uses, then the light and dark semantic tokens. */
+:root{
+  color-scheme:light;
+  --neutral-0:#FFFFFF; --neutral-100:#F6F7F9; --neutral-200:#EDEFF3; --neutral-300:#E1E5EA; --neutral-400:#C9CFD9; --neutral-500:#B2B9C7;
+  --neutral-600:#8C95A6; --neutral-700:#5B6271; --neutral-750:#30363D; --neutral-800:#23282F; --neutral-900:#16191D; --neutral-1000:#0B0C0E;
+  --brand-0:#E5F1FF; --brand-300:#61A8FF; --brand-400:#2989FF; --brand-500:#0673F9; --brand-800:#003270; --brand-900:#002452;
+  --font-family:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg-subtle-primary-default:var(--neutral-0); --bg-subtle-primary-hover:var(--neutral-100);
+  --bg-subtle-secondary-default:var(--neutral-100); --bg-subtle-tertiary-default:var(--neutral-200);
+  --bg-subtle-brand-default:var(--brand-0); --bg-emphasis-brand-default:var(--brand-500);
+  --text-emphasis-primary-default:var(--neutral-900); --text-emphasis-secondary-default:var(--neutral-700);
+  --text-emphasis-brand-default:var(--brand-500); --text-emphasis-white-default:var(--neutral-0);
+  --border-subtle-primary-default:var(--neutral-300); --border-moderate-primary-default:var(--neutral-400);
+  --border-subtle-brand-default:var(--brand-300); --border-emphasis-brand-default:var(--brand-500);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg-subtle-primary-default:var(--neutral-1000); --bg-subtle-primary-hover:var(--neutral-900);
+    --bg-subtle-secondary-default:var(--neutral-900); --bg-subtle-tertiary-default:var(--neutral-800);
+    --bg-subtle-brand-default:var(--brand-900); --bg-emphasis-brand-default:var(--brand-500);
+    --text-emphasis-primary-default:var(--neutral-0); --text-emphasis-secondary-default:var(--neutral-500);
+    --text-emphasis-brand-default:var(--brand-300); --text-emphasis-white-default:var(--neutral-0);
+    --border-subtle-primary-default:var(--neutral-750); --border-moderate-primary-default:var(--neutral-750);
+    --border-subtle-brand-default:var(--brand-800); --border-emphasis-brand-default:var(--brand-300);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:var(--bg-subtle-primary-default);color:var(--text-emphasis-primary-default);
+  font-family:var(--font-family);font-size:16px;line-height:26px;font-weight:450;letter-spacing:.1px;
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:3px solid var(--brand-300);outline-offset:2px}
+
+/* header */
+.crown{
+  position:sticky;top:0;z-index:20;background:var(--bg-subtle-primary-default);
+  border-bottom:1px solid var(--border-subtle-primary-default);padding:12px clamp(16px,4vw,40px);
+}
+.crown-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+/* The Newton School of Technology logo, the file and the size newtonschool.co uses in its header (104 by 26). White in the dark theme. */
+.nst-logo{display:block;width:104px;height:26px;flex:none}
+@media (prefers-color-scheme:dark){.nst-logo{filter:brightness(0) invert(1)}}
+.brand-name{font-size:16px;line-height:20px;font-weight:550;padding-left:12px;border-left:1px solid var(--border-moderate-primary-default)}
+.school{font-size:14px;line-height:22px;font-weight:500;color:var(--text-emphasis-primary-default);text-decoration:none;white-space:nowrap}
+.school:hover{color:var(--text-emphasis-brand-default)}
+
+body{display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,4vw,40px) 80px}
+
+/* hero */
+.overline{font-size:11px;line-height:16px;font-weight:550;letter-spacing:2px;text-transform:uppercase;color:var(--text-emphasis-brand-default);margin:0 0 16px}
+h1{font-size:clamp(28px,5.2vw,52px);line-height:1.23;font-weight:550;letter-spacing:0;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:18px;line-height:28px;color:var(--text-emphasis-secondary-default);margin:0;max-width:62ch}
+
+/* lab cards */
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:56px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle-primary-default)}
+h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
+.section-title span{font-size:14px;line-height:22px;color:var(--text-emphasis-secondary-default)}
+.labs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lab{
+  display:flex;flex-direction:column;gap:8px;height:100%;padding:20px;border-radius:12px;color:inherit;text-decoration:none;
+  background:var(--bg-subtle-secondary-default);border:1px solid var(--border-subtle-primary-default);
+  transition:border-color .2s ease-in-out,background-color .2s ease-in-out;
+}
+.lab:hover{border-color:var(--border-subtle-brand-default);background:var(--bg-subtle-brand-default)}
+.lab .when{
+  width:fit-content;margin:0 0 4px;padding:3px 6px;border-radius:4px;font-size:12px;line-height:120%;font-weight:550;letter-spacing:.4px;
+  background:var(--bg-subtle-brand-default);color:var(--text-emphasis-brand-default);
+}
+.lab:hover .when{background:var(--bg-subtle-primary-default)}
+.lab h3{font-size:20px;line-height:24px;font-weight:550;letter-spacing:.1px;margin:0}
+.lab .also{margin:0;font-size:12px;line-height:18px;color:var(--text-emphasis-secondary-default)}
+.lab .what{margin:0;font-size:14px;line-height:22px;color:var(--text-emphasis-secondary-default);flex:1}
+.lab .open{margin-top:8px;font-size:14px;line-height:22px;font-weight:550;letter-spacing:.4px;color:var(--text-emphasis-brand-default)}
+
+/* where your results go: a highlighted panel under the hero */
+.keep{
+  margin:32px 0 0;padding:20px;border-radius:12px;
+  background:var(--bg-subtle-brand-default);border:1px solid var(--border-emphasis-brand-default);
+  animation:keep-rise .5s ease-out both,keep-ring 1.4s ease-out .7s 2;
+}
+.keep-head{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}
+.keep-dot{position:relative;flex:none;width:12px;height:12px;margin-top:8px;border-radius:50%;background:var(--bg-emphasis-brand-default)}
+.keep-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--border-emphasis-brand-default);animation:keep-ping 2.4s ease-out infinite}
+.keep h2{font-size:clamp(20px,2.6vw,24px);line-height:28px;margin:0 0 4px;text-wrap:balance}
+.keep-sub{margin:0;font-size:16px;line-height:24px;color:var(--text-emphasis-primary-default)}
+.keep-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.keep-list li{
+  display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:8px;
+  background:var(--bg-subtle-primary-default);border:1px solid var(--border-subtle-brand-default);
+  animation:keep-rise .5s ease-out both;transition:border-color .2s ease-in-out;
+}
+.keep-list li:nth-child(1){animation-delay:.2s}
+.keep-list li:nth-child(2){animation-delay:.35s}
+.keep-list li:nth-child(3){animation-delay:.5s}
+.keep-list li:hover{border-color:var(--border-emphasis-brand-default)}
+.keep-icon{flex:none;width:40px;height:40px;border-radius:8px;background:var(--bg-emphasis-brand-default);display:grid;place-items:center}
+.keep-icon svg{width:24px;height:24px;fill:none;stroke:var(--text-emphasis-white-default);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.keep-icon .cut{stroke:var(--bg-emphasis-brand-default);stroke-width:6}
+.keep-icon .draw{stroke-dasharray:1;animation:keep-draw 5s ease-in-out infinite}
+.keep-list li:nth-child(2) .draw{animation-delay:.6s}
+.keep-icon .drop{animation:keep-drop 5s ease-in-out 1.2s infinite}
+.keep-list strong{display:block;font-size:16px;line-height:20px;font-weight:550;margin:0 0 4px}
+.keep-list span.say{display:block;font-size:14px;line-height:22px;color:var(--text-emphasis-secondary-default)}
+.keep-list li:hover .keep-icon{animation:keep-pop .4s ease-out}
+@keyframes keep-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes keep-ring{from{box-shadow:0 0 0 0 var(--border-subtle-brand-default)}to{box-shadow:0 0 0 12px transparent}}
+@keyframes keep-ping{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(2.6);opacity:0}}
+@keyframes keep-draw{0%,8%{stroke-dashoffset:1}24%,100%{stroke-dashoffset:0}}
+@keyframes keep-drop{0%,30%,100%{transform:translateY(0)}10%{transform:translateY(-4px)}20%{transform:translateY(2px)}}
+@keyframes keep-pop{50%{transform:scale(1.12)}}
+
+/* footer, as on newtonschool.co: the grey band, the logo, small grey text */
+.foot{background:var(--bg-subtle-secondary-default);padding:40px clamp(16px,4vw,40px)}
+.foot-in{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.foot p{margin:0;max-width:62ch;font-size:12px;line-height:160%;font-weight:500;letter-spacing:.1px;color:var(--text-emphasis-secondary-default)}
+.foot a{color:var(--text-emphasis-brand-default);text-decoration:none;font-weight:550}
+.foot a:hover{text-decoration:underline}
+
+@media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.keep-list{grid-template-columns:1fr}}
+@media (max-width:620px){.keep{padding:16px;margin-top:24px}.keep-list li{padding:12px}.labs{grid-template-columns:1fr}.school{display:none}.section-title{margin-top:40px;flex-direction:column;align-items:flex-start;gap:4px}}
+@media (prefers-reduced-motion:reduce){.lab,.keep-list li{transition:none}.keep,.keep *,.keep *::after{animation:none!important}}
+
+/* the list of games */
+.back{display:inline-block;margin:0 0 24px;font-size:14px;line-height:22px;font-weight:550;letter-spacing:.4px;color:var(--text-emphasis-brand-default);text-decoration:none}
+.back:hover{text-decoration:underline}
+.jump{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.jump a{display:block;padding:6px 12px;border-radius:8px;font-size:14px;line-height:22px;font-weight:500;color:inherit;text-decoration:none;background:var(--bg-subtle-secondary-default);border:1px solid var(--border-subtle-primary-default)}
+.jump a:hover{border-color:var(--border-subtle-brand-default);background:var(--bg-subtle-brand-default)}
+.section-title a{font-size:14px;line-height:22px;font-weight:550;color:var(--text-emphasis-brand-default);text-decoration:none;white-space:nowrap}
+.section-title a:hover{text-decoration:underline}
+section{scroll-margin-top:72px}
+.group{margin:24px 0 8px;font-size:12px;line-height:18px;font-weight:550;letter-spacing:.4px;color:var(--text-emphasis-secondary-default)}
+.games{list-style:none;margin:0;padding:0;border:1px solid var(--border-subtle-primary-default);border-radius:12px;overflow:hidden}
+.games li{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-top:1px solid var(--border-subtle-primary-default)}
+.games li:first-child{border-top:0}
+.games li:hover{background:var(--bg-subtle-secondary-default)}
+.games a{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;color:inherit;text-decoration:none}
+.games b{font-size:16px;line-height:24px;font-weight:550}
+.games a:hover b{color:var(--text-emphasis-brand-default)}
+.games .url{font-size:13px;line-height:20px;color:var(--text-emphasis-secondary-default);overflow-wrap:anywhere}
+.copy{flex:none;font:inherit;font-size:13px;line-height:20px;font-weight:550;padding:4px 10px;border-radius:8px;cursor:pointer;min-width:72px;
+  color:var(--text-emphasis-brand-default);background:var(--bg-subtle-primary-default);border:1px solid var(--border-subtle-brand-default)}
+.copy:hover{background:var(--bg-subtle-brand-default)}
+</style>
+</head>
+<body>
+<header class="crown">
+  <div class="crown-in">
+    <a class="brand" href="./" aria-label="Learning How to Learn Labs home">
+      <img class="nst-logo" src="nst-logo.png" alt="Newton School of Technology" width="104" height="26">
+      <span class="brand-name">Learning How to Learn Labs</span>
+    </a>
+    <a class="school" href="https://www.newtonschool.co/newton-school-of-technology-nst">newtonschool.co</a>
+  </div>
+</header>
+<main>
+  <a class="back" href="./">← All labs</a>
+  <p class="overline">Learning How to Learn · Newton School of Technology</p>
+  <h1>A link for every game</h1>
+  <p class="lead">There are 93 games in the ten labs, and each one has its own link. If you want your class to play only one game, find it below, press Copy link, and share the link. When a student opens it, the lab opens on that game.</p>
+  <ul class="jump" aria-label="Go to a lab">
+    <li><a href="#attention-lab">Attention Lab</a></li>
+    <li><a href="#disturbance-lab">Disturbance Lab</a></li>
+    <li><a href="#working-memory-lab">Working Memory Lab</a></li>
+    <li><a href="#thinking-fast-and-slow-lab">Thinking, Fast and Slow Lab</a></li>
+    <li><a href="#expert-novice-lab">Expert and Novice Lab</a></li>
+    <li><a href="#derivation-lab">Derivation Lab</a></li>
+    <li><a href="#learning-to-read-lab">Learning to Read Lab</a></li>
+    <li><a href="#how-the-mind-learns-lab">How the Mind Learns Lab</a></li>
+    <li><a href="#replicated-experiments-lab">Replicated Experiments Lab</a></li>
+    <li><a href="#study-lab">Study Lab</a></li>
+  </ul>
+
+  <section id="attention-lab">
+    <div class="section-title">
+      <h2>Attention Lab</h2>
+      <span>Lecture 4 · 4 games · <a href="attention-lab.html">Open the whole lab →</a></span>
+    </div>
+    <ul class="games">
+      <li><a href="attention-lab.html#clock"><b>Count the seconds</b><span class="url">/attention-lab.html#clock</span></a><button class="copy" type="button" data-copy="attention-lab.html#clock">Copy link</button></li>
+      <li><a href="attention-lab.html#sart"><b>Press for every digit except 3</b><span class="url">/attention-lab.html#sart</span></a><button class="copy" type="button" data-copy="attention-lab.html#sart">Copy link</button></li>
+      <li><a href="attention-lab.html#pvt"><b>Stop the counter</b><span class="url">/attention-lab.html#pvt</span></a><button class="copy" type="button" data-copy="attention-lab.html#pvt">Copy link</button></li>
+      <li><a href="attention-lab.html#mrt"><b>Tap on the beat</b><span class="url">/attention-lab.html#mrt</span></a><button class="copy" type="button" data-copy="attention-lab.html#mrt">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="disturbance-lab">
+    <div class="section-title">
+      <h2>Disturbance Lab</h2>
+      <span>Lecture 5 · One game · <a href="disturbance-lab.html">Open the whole lab →</a></span>
+    </div>
+    <ul class="games">
+      <li><a href="disturbance-lab.html#lab"><b>Seven digits in four rounds</b><span class="url">/disturbance-lab.html#lab</span></a><button class="copy" type="button" data-copy="disturbance-lab.html#lab">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="working-memory-lab">
+    <div class="section-title">
+      <h2>Working Memory Lab</h2>
+      <span>Lecture 5 · 6 games · <a href="working-memory-lab.html">Open the whole lab →</a></span>
+    </div>
+    <ul class="games">
+      <li><a href="working-memory-lab.html#span"><b>Digit span</b><span class="url">/working-memory-lab.html#span</span></a><button class="copy" type="button" data-copy="working-memory-lab.html#span">Copy link</button></li>
+      <li><a href="working-memory-lab.html#plus"><b>Digits, plus one</b><span class="url">/working-memory-lab.html#plus</span></a><button class="copy" type="button" data-copy="working-memory-lab.html#plus">Copy link</button></li>
+      <li><a href="working-memory-lab.html#chunk"><b>Formulas as chunks</b><span class="url">/working-memory-lab.html#chunk</span></a><button class="copy" type="button" data-copy="working-memory-lab.html#chunk">Copy link</button></li>
+      <li><a href="working-memory-lab.html#change"><b>Coloured squares</b><span class="url">/working-memory-lab.html#change</span></a><button class="copy" type="button" data-copy="working-memory-lab.html#change">Copy link</button></li>
+      <li><a href="working-memory-lab.html#decay"><b>Hold digits while counting</b><span class="url">/working-memory-lab.html#decay</span></a><button class="copy" type="button" data-copy="working-memory-lab.html#decay">Copy link</button></li>
+      <li><a href="working-memory-lab.html#hebb"><b>A repeated list</b><span class="url">/working-memory-lab.html#hebb</span></a><button class="copy" type="button" data-copy="working-memory-lab.html#hebb">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="thinking-fast-and-slow-lab">
+    <div class="section-title">
+      <h2>Thinking, Fast and Slow Lab</h2>
+      <span>Lecture 5 · 14 games · <a href="thinking-fast-and-slow-lab.html">Open the whole lab →</a></span>
+    </div>
+    <p class="group">Part 1 · Two systems</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#two"><b>Two questions</b><span class="url">/thinking-fast-and-slow-lab.html#two</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#two">Copy link</button></li>
+      <li><a href="thinking-fast-and-slow-lab.html#lines"><b>Two lines</b><span class="url">/thinking-fast-and-slow-lab.html#lines</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#lines">Copy link</button></li>
+    </ul>
+    <p class="group">Part 3 · Two systems</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#stroop"><b>Colour words</b><span class="url">/thinking-fast-and-slow-lab.html#stroop</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#stroop">Copy link</button></li>
+      <li><a href="thinking-fast-and-slow-lab.html#check"><b>Fast answer, then check</b><span class="url">/thinking-fast-and-slow-lab.html#check</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#check">Copy link</button></li>
+    </ul>
+    <p class="group">Part 4 · Two systems</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#blanks"><b>Fill the blanks</b><span class="url">/thinking-fast-and-slow-lab.html#blanks</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#blanks">Copy link</button></li>
+    </ul>
+    <p class="group">Part 5 · Two systems</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#words"><b>Words you have seen before</b><span class="url">/thinking-fast-and-slow-lab.html#words</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#words">Copy link</button></li>
+    </ul>
+    <p class="group">Part 7 · Two systems</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#alanben"><b>Alan and Ben</b><span class="url">/thinking-fast-and-slow-lab.html#alanben</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#alanben">Copy link</button></li>
+    </ul>
+    <p class="group">Part 11 · Heuristics and biases</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#wheel"><b>The wheel</b><span class="url">/thinking-fast-and-slow-lab.html#wheel</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#wheel">Copy link</button></li>
+    </ul>
+    <p class="group">Part 12 · Heuristics and biases</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#kills"><b>What kills more people</b><span class="url">/thinking-fast-and-slow-lab.html#kills</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#kills">Copy link</button></li>
+    </ul>
+    <p class="group">Part 15 · Heuristics and biases</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#linda"><b>Linda, the dice and the farmer</b><span class="url">/thinking-fast-and-slow-lab.html#linda</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#linda">Copy link</button></li>
+    </ul>
+    <p class="group">Part 17 · Heuristics and biases</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#praise"><b>Praise and scold</b><span class="url">/thinking-fast-and-slow-lab.html#praise</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#praise">Copy link</button></li>
+    </ul>
+    <p class="group">Part 24 · Overconfidence</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#ninety"><b>Ninety percent sure</b><span class="url">/thinking-fast-and-slow-lab.html#ninety</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#ninety">Copy link</button></li>
+    </ul>
+    <p class="group">Part 26 · Choices</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#choices"><b>Sure thing or gamble</b><span class="url">/thinking-fast-and-slow-lab.html#choices</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#choices">Copy link</button></li>
+    </ul>
+    <p class="group">Part 35 · Two selves</p>
+    <ul class="games">
+      <li><a href="thinking-fast-and-slow-lab.html#noises"><b>The two noises</b><span class="url">/thinking-fast-and-slow-lab.html#noises</span></a><button class="copy" type="button" data-copy="thinking-fast-and-slow-lab.html#noises">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="expert-novice-lab">
+    <div class="section-title">
+      <h2>Expert and Novice Lab</h2>
+      <span>Lecture 6 · 2 games · <a href="expert-novice-lab.html">Open the whole lab →</a></span>
+    </div>
+    <ul class="games">
+      <li><a href="expert-novice-lab.html#physics"><b>Sort 24 physics problems</b><span class="url">/expert-novice-lab.html#physics</span></a><button class="copy" type="button" data-copy="expert-novice-lab.html#physics">Copy link</button></li>
+      <li><a href="expert-novice-lab.html#chess"><b>Rebuild a chess position</b><span class="url">/expert-novice-lab.html#chess</span></a><button class="copy" type="button" data-copy="expert-novice-lab.html#chess">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="derivation-lab">
+    <div class="section-title">
+      <h2>Derivation Lab</h2>
+      <span>Lecture 6 · 2 games · <a href="derivation-lab.html">Open the whole lab →</a></span>
+    </div>
+    <ul class="games">
+      <li><a href="derivation-lab.html#part-1"><b>Lines from school</b><span class="url">/derivation-lab.html#part-1</span></a><button class="copy" type="button" data-copy="derivation-lab.html#part-1">Copy link</button></li>
+      <li><a href="derivation-lab.html#part-2"><b>Lines that are new to you</b><span class="url">/derivation-lab.html#part-2</span></a><button class="copy" type="button" data-copy="derivation-lab.html#part-2">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="learning-to-read-lab">
+    <div class="section-title">
+      <h2>Learning to Read Lab</h2>
+      <span>Lecture 6 · 2 games · <a href="learning-to-read-lab.html">Open the whole lab →</a></span>
+    </div>
+    <ul class="games">
+      <li><a href="learning-to-read-lab.html#levels"><b>The five levels</b><span class="url">/learning-to-read-lab.html#levels</span></a><button class="copy" type="button" data-copy="learning-to-read-lab.html#levels">Copy link</button></li>
+      <li><a href="learning-to-read-lab.html#sprint"><b>The one-minute sprint</b><span class="url">/learning-to-read-lab.html#sprint</span></a><button class="copy" type="button" data-copy="learning-to-read-lab.html#sprint">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="how-the-mind-learns-lab">
+    <div class="section-title">
+      <h2>How the Mind Learns Lab</h2>
+      <span>Lecture 12 · 42 games · <a href="how-the-mind-learns-lab.html">Open the whole lab →</a></span>
+    </div>
+    <p class="group">Chapter 1 · Thinking is slow, and it takes effort</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#candle"><b>The candle on the wall</b><span class="url">/how-the-mind-learns-lab.html#candle</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#candle">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#sum"><b>A question and a sum</b><span class="url">/how-the-mind-learns-lab.html#sum</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#sum">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#rings"><b>Three rings and a tea ceremony</b><span class="url">/how-the-mind-learns-lab.html#rings</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#rings">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 2 · We need to know things before we can think about them</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#letters"><b>Twenty letters, twice</b><span class="url">/how-the-mind-learns-lab.html#letters</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#letters">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#gaps"><b>What the writer left out</b><span class="url">/how-the-mind-learns-lab.html#gaps</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#gaps">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#title"><b>A paragraph without a title</b><span class="url">/how-the-mind-learns-lab.html#title</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#title">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#match"><b>Two last overs</b><span class="url">/how-the-mind-learns-lab.html#match</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#match">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#paras"><b>Two paragraphs with the same shape</b><span class="url">/how-the-mind-learns-lab.html#paras</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#paras">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#rich"><b>Two students and 500 new facts a month</b><span class="url">/how-the-mind-learns-lab.html#rich</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#rich">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#cards"><b>Four cards</b><span class="url">/how-the-mind-learns-lab.html#cards</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#cards">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 3 · We remember what we think about</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#stuck"><b>What stayed and what did not</b><span class="url">/how-the-mind-learns-lab.html#stuck</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#stuck">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#seen"><b>Things you have seen a thousand times</b><span class="url">/how-the-mind-learns-lab.html#seen</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#seen">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#words"><b>Two questions about words</b><span class="url">/how-the-mind-learns-lab.html#words</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#words">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#cues"><b>Eight sentences and eight hints</b><span class="url">/how-the-mind-learns-lab.html#cues</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#cues">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#stay"><b>What will the class remember?</b><span class="url">/how-the-mind-learns-lab.html#stay</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#stay">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#coin"><b>A coin that always lands heads</b><span class="url">/how-the-mind-learns-lab.html#coin</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#coin">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#mnemo"><b>Eight words in order, twice</b><span class="url">/how-the-mind-learns-lab.html#mnemo</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#mnemo">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 4 · We understand new things through things we know</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#scales"><b>Four kinds of numbers</b><span class="url">/how-the-mind-learns-lab.html#scales</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#scales">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#same"><b>Which problem is the same?</b><span class="url">/how-the-mind-learns-lab.html#same</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#same">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#eye"><b>One word, before and after</b><span class="url">/how-the-mind-learns-lab.html#eye</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#eye">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#rays"><b>A general and a doctor</b><span class="url">/how-the-mind-learns-lab.html#rays</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#rays">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#irony"><b>Three plots and one idea</b><span class="url">/how-the-mind-learns-lab.html#irony</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#irony">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#depth"><b>Three depths of knowing</b><span class="url">/how-the-mind-learns-lab.html#depth</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#depth">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 5 · Practice</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#room"><b>Too many things at one time</b><span class="url">/how-the-mind-learns-lab.html#room</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#room">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#sort"><b>Numbers first, then letters</b><span class="url">/how-the-mind-learns-lab.html#sort</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#sort">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#names"><b>Name the picture, not the word</b><span class="url">/how-the-mind-learns-lab.html#names</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#names">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#code"><b>A sentence written in numbers</b><span class="url">/how-the-mind-learns-lab.html#code</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#code">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#study"><b>Six decisions about practice</b><span class="url">/how-the-mind-learns-lab.html#study</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#study">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#rule"><b>A hotel bill and a strange law</b><span class="url">/how-the-mind-learns-lab.html#rule</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#rule">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#series"><b>A cricket series and a bag of marbles</b><span class="url">/how-the-mind-learns-lab.html#series</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#series">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 6 · Experts think in a different way from beginners</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#house"><b>Seven clues and seven guesses</b><span class="url">/how-the-mind-learns-lab.html#house</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#house">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#years"><b>How does somebody become an expert?</b><span class="url">/how-the-mind-learns-lab.html#years</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#years">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 7 · We are more alike than different in how we learn</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#frame"><b>A rod in a tilted frame</b><span class="url">/how-the-mind-learns-lab.html#frame</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#frame">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#image"><b>Three questions about your own head</b><span class="url">/how-the-mind-learns-lab.html#image</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#image">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#style"><b>Pictures and spoken words</b><span class="url">/how-the-mind-learns-lab.html#style</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#style">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 8 · Intelligence can be changed by hard work</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#mind"><b>What do you believe about intelligence?</b><span class="url">/how-the-mind-learns-lab.html#mind</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#mind">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#twins"><b>Five guesses about intelligence</b><span class="url">/how-the-mind-learns-lab.html#twins</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#twins">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 9 · Screens change a lot, but not our attention itself</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#back"><b>Numbers, backwards</b><span class="url">/how-the-mind-learns-lab.html#back</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#back">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#switch"><b>A letter and a number in four boxes</b><span class="url">/how-the-mind-learns-lab.html#switch</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#switch">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#ends"><b>One sentence with three endings</b><span class="url">/how-the-mind-learns-lab.html#ends</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#ends">Copy link</button></li>
+      <li><a href="how-the-mind-learns-lab.html#delay"><b>Money now or more money later</b><span class="url">/how-the-mind-learns-lab.html#delay</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#delay">Copy link</button></li>
+    </ul>
+    <p class="group">Chapter 10 · Getting better at learning needs effort and feedback</p>
+    <ul class="games">
+      <li><a href="how-the-mind-learns-lab.html#pract"><b>Practice, or only experience?</b><span class="url">/how-the-mind-learns-lab.html#pract</span></a><button class="copy" type="button" data-copy="how-the-mind-learns-lab.html#pract">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="replicated-experiments-lab">
+    <div class="section-title">
+      <h2>Replicated Experiments Lab</h2>
+      <span>Any lecture on memory or attention · 14 games · <a href="replicated-experiments-lab.html">Open the whole lab →</a></span>
+    </div>
+    <p class="group">Part 1 · Memory</p>
+    <ul class="games">
+      <li><a href="replicated-experiments-lab.html#lure"><b>Four lists of twelve words</b><span class="url">/replicated-experiments-lab.html#lure</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#lure">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#curve"><b>First words, middle words, last words</b><span class="url">/replicated-experiments-lab.html#curve</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#curve">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#spaced"><b>Twice in a row, or twice with a gap</b><span class="url">/replicated-experiments-lab.html#spaced</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#spaced">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#generate"><b>Read it, or finish it yourself</b><span class="url">/replicated-experiments-lab.html#generate</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#generate">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#aloud"><b>Say it aloud, or read it silently</b><span class="url">/replicated-experiments-lab.html#aloud</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#aloud">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#me"><b>Is this word about you?</b><span class="url">/replicated-experiments-lab.html#me</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#me">Copy link</button></li>
+    </ul>
+    <p class="group">Part 2 · Attention and speed</p>
+    <ul class="games">
+      <li><a href="replicated-experiments-lab.html#flank"><b>The middle arrow</b><span class="url">/replicated-experiments-lab.html#flank</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#flank">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#side"><b>Blue is left, orange is right</b><span class="url">/replicated-experiments-lab.html#side</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#side">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#find"><b>Find the orange T</b><span class="url">/replicated-experiments-lab.html#find</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#find">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#blink"><b>Two numbers in a stream of letters</b><span class="url">/replicated-experiments-lab.html#blink</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#blink">Copy link</button></li>
+    </ul>
+    <p class="group">Part 3 · Words and belief</p>
+    <ul class="games">
+      <li><a href="replicated-experiments-lab.html#again"><b>Is it a word?</b><span class="url">/replicated-experiments-lab.html#again</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#again">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#pair"><b>A word after its friend</b><span class="url">/replicated-experiments-lab.html#pair</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#pair">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#truth"><b>True or false?</b><span class="url">/replicated-experiments-lab.html#truth</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#truth">Copy link</button></li>
+      <li><a href="replicated-experiments-lab.html#sure"><b>How sure are you that you will remember?</b><span class="url">/replicated-experiments-lab.html#sure</span></a><button class="copy" type="button" data-copy="replicated-experiments-lab.html#sure">Copy link</button></li>
+    </ul>
+  </section>
+
+  <section id="study-lab">
+    <div class="section-title">
+      <h2>Study Lab</h2>
+      <span>Lectures 6, 7 and 8 · 6 games · <a href="study-lab/">Open the whole lab →</a></span>
+    </div>
+    <ul class="games">
+      <li><a href="study-lab/activities/interleaving"><b>Mixed or blocked</b><span class="url">/study-lab/activities/interleaving</span></a><button class="copy" type="button" data-copy="study-lab/activities/interleaving">Copy link</button></li>
+      <li><a href="study-lab/activities/retrieval"><b>Reread or recall</b><span class="url">/study-lab/activities/retrieval</span></a><button class="copy" type="button" data-copy="study-lab/activities/retrieval">Copy link</button></li>
+      <li><a href="study-lab/activities/spacing"><b>Cram or space</b><span class="url">/study-lab/activities/spacing</span></a><button class="copy" type="button" data-copy="study-lab/activities/spacing">Copy link</button></li>
+      <li><a href="study-lab/activities/problems"><b>Mixed problem set</b><span class="url">/study-lab/activities/problems</span></a><button class="copy" type="button" data-copy="study-lab/activities/problems">Copy link</button></li>
+      <li><a href="study-lab/flashcards"><b>Flashcards</b><span class="url">/study-lab/flashcards</span></a><button class="copy" type="button" data-copy="study-lab/flashcards">Copy link</button></li>
+      <li><a href="study-lab/mnemonics"><b>Mnemonics</b><span class="url">/study-lab/mnemonics</span></a><button class="copy" type="button" data-copy="study-lab/mnemonics">Copy link</button></li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <img class="nst-logo" src="nst-logo.png" alt="Newton School of Technology" width="104" height="26" loading="lazy">
+    <p>These labs are for the Learning How to Learn course at Newton School of Technology. To know more about the school, go to <a href="https://www.newtonschool.co/newton-school-of-technology-nst">newtonschool.co</a>.</p>
+  </div>
+</footer>
+<script>
+/* Copy link: puts the full address of the game on the clipboard. */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  const url = new URL(b.dataset.copy, location.href).href;
+  try { await navigator.clipboard.writeText(url); }
+  catch (err) { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1600);
+});
+</script>
+</body>
+</html>

@@ -742,6 +742,7 @@ const Nav = {
     if (v === 'physics') { $('#sortSetup').hidden = false; $('#sortStage').hidden = true; }
     if (v === 'chess') { $('#chessSetup').hidden = false; $('#chessStage').hidden = true; }
     window.scrollTo(0, 0);
+    try { history.replaceState(null, '', v === 'home' ? location.pathname + location.search : '#' + v); } catch (e) { }
   }
 };
 
@@ -1339,8 +1340,13 @@ document.addEventListener('drop', e => { if (Sort.drag == null || !Sort.s) retur
 document.addEventListener('dragend', () => { Sort.drag = null; $$('.pile.over').forEach(p => p.classList.remove('over')); });
 window.addEventListener('beforeunload', e => { if (Run.active) { e.preventDefault(); e.returnValue = ''; } });
 
+/* Each experiment has its own address: this page with #physics or #chess at the end. */
+const LINKS = ['physics', 'chess', 'results', 'guide'];
+function openHash() { const h = location.hash.slice(1); Nav.go(LINKS.includes(h) ? h : 'home'); }
+window.addEventListener('hashchange', () => { if (location.hash.slice(1) !== Nav.view) openHash(); });
+
 Theme.init();
-Nav.go('home');
+openHash();
 </script>
 </body>
 </html>
