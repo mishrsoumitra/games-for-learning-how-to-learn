@@ -40,7 +40,7 @@ describe('flashcards', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Add these cards' }));
     await waitFor(() => expect(cards.all()).toHaveLength(3));
-    // The store is updated before React draws the message, so wait for the screen too.
+    // The store holds the cards before the page has drawn again, so wait for the text.
     expect(await screen.findByText('Added 2 cards.')).toBeInTheDocument();
     expect(await screen.findByText('3 cards')).toBeInTheDocument();
   });
