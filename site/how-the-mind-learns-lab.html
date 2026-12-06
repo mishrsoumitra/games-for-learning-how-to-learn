@@ -1093,7 +1093,7 @@ function go(name) {
   currentView = name;
   window.scrollTo(0, 0);
   if (onEnter[name]) onEnter[name]();
-  try { history.replaceState(null, '', '#' + name); } catch (e) { }
+  try { history.replaceState(null, '', '#' + hashFor(name)); } catch (e) { }
 }
 
 /* ---------- test base ---------- */
@@ -3455,10 +3455,7 @@ const Cards = {
       html += '</div>';
     }
     $('#stationCards').innerHTML = html;
-    $$('.station-card').forEach(b => b.addEventListener('click', () => {
-      $$('input[name=station]').forEach(i => { i.checked = i.value === b.dataset.station; });
-      go('lab'); toast(`Only “${STATIONS[b.dataset.station].name}” is selected. Tick the others to do more.`, 3600);
-    }));
+    $$('.station-card').forEach(b => b.addEventListener('click', () => onlyStation(b.dataset.station)));
   },
   chips() {
     let html = '', n = 0;
@@ -3472,6 +3469,7 @@ const Cards = {
 };
 const Plan = {
   render() {
+    syncHash();
     const ids = lab.settings().stations, host = $('#plan');
     if (!ids.length) { host.innerHTML = '<div class="total"><b>–</b><span>No station selected</span><span class="m"></span></div>'; return; }
     const total = sum(ids.map(id => STATIONS[id].minutes));
@@ -3515,8 +3513,26 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('beforeunload', () => { if (Run.active) Run.active.abort(undefined, { navigate: false }); });
 
+/* Every station has its own address: this page with #id at the end (the ids are in STATION_ORDER).
+   Opening it ticks only that station. The address follows the ticks: with one station ticked it is
+   that station's address, otherwise it is #lab. */
+function onlyStation(id) {
+  $$('input[name=station]').forEach(i => { i.checked = i.value === id; });
+  go('lab'); toast(`Only “${STATIONS[id].name}” is selected. Tick the others to do more.`, 3600);
+}
+function hashFor(name) {
+  if (name !== 'lab') return name;
+  const ids = lab.settings().stations; return ids.length === 1 ? ids[0] : 'lab';
+}
+function syncHash() { if (currentView === 'lab') { try { history.replaceState(null, '', '#' + hashFor('lab')); } catch (e) { } } }
+function openHash() {
+  const h = location.hash.slice(1);
+  if (STATIONS[h]) onlyStation(h); else go(VIEWS.includes(h) ? h : 'home');
+}
+window.addEventListener('hashchange', () => { if (!Run.active) openHash(); });
+
 Results.migrate();
-go(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+openHash();
 </script>
 <script>
 /* ============================================================

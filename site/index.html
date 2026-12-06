@@ -76,6 +76,8 @@ h1{font-size:clamp(28px,5.2vw,52px);line-height:1.23;font-weight:550;letter-spac
 .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:56px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle-primary-default)}
 h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
 .section-title span{font-size:14px;line-height:22px;color:var(--text-emphasis-secondary-default)}
+.section-title a{font-weight:550;color:var(--text-emphasis-brand-default);text-decoration:none;white-space:nowrap}
+.section-title a:hover{text-decoration:underline}
 .labs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .lab{
   display:flex;flex-direction:column;gap:8px;height:100%;padding:20px;border-radius:12px;color:inherit;text-decoration:none;
@@ -138,7 +140,7 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
 .foot a:hover{text-decoration:underline}
 
 @media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.keep-list{grid-template-columns:1fr}}
-@media (max-width:620px){.keep{padding:16px;margin-top:24px}.keep-list li{padding:12px}.labs{grid-template-columns:1fr}.school{display:none}.section-title{margin-top:40px}}
+@media (max-width:620px){.keep{padding:16px;margin-top:24px}.keep-list li{padding:12px}.labs{grid-template-columns:1fr}.school{display:none}.section-title{margin-top:40px;flex-direction:column;align-items:flex-start;gap:4px}}
 @media (prefers-reduced-motion:reduce){.lab,.keep-list li{transition:none}.keep,.keep *,.keep *::after{animation:none!important}}
 </style>
 </head>
@@ -183,7 +185,7 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
 
   <div class="section-title">
     <h2>The labs</h2>
-    <span>Ten labs, in the order of the lectures</span>
+    <span>Ten labs, in the order of the lectures · <a href="games.html">A link for every game →</a></span>
   </div>
   <ol class="labs">
     <li><a class="lab" href="attention-lab.html">

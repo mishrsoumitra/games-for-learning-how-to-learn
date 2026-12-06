@@ -399,6 +399,7 @@ td b{color:var(--ink);font-weight:550}
 
 /* ---------- home ---------- */
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px}
+.linked{outline:2px solid var(--accent);outline-offset:3px;scroll-margin-top:96px}
 .mode{background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .mode h3{font-size:24px;line-height:28px;font-weight:550}
 .mode p{font-size:16px;line-height:26px;color:var(--ink-2)}
@@ -489,7 +490,7 @@ td b{color:var(--ink);font-weight:550}
     </div>
 
     <div class="modes">
-      <div class="mode">
+      <div class="mode" id="modeLevels">
         <span class="eyebrow">Do this first</span>
         <h3>The five levels</h3>
         <ol>
@@ -509,7 +510,7 @@ td b{color:var(--ink);font-weight:550}
         <div class="controls"><button class="btn btn-primary" id="gStart">Start Level 1</button></div>
         <p class="last-run" id="lastRun"></p>
       </div>
-      <div class="mode">
+      <div class="mode" id="modeSprint">
         <span class="eyebrow">Come back to this every day</span>
         <h3>The one-minute sprint</h3>
         <p>You get one minute. Read as many letters as you can. Your count of right letters is your score, and the lab keeps your best.</p>
@@ -740,6 +741,8 @@ const Nav = {
     if (v === 'home') Home.render();
     if (v === 'results') Results.render();
     window.scrollTo(0, 0);
+    $$('.linked').forEach(el => el.classList.remove('linked'));
+    try { history.replaceState(null, '', v === 'home' ? location.pathname + location.search : '#' + v); } catch (e) { }
   }
 };
 
@@ -1276,8 +1279,20 @@ document.addEventListener('keydown', e => {
 document.addEventListener('visibilitychange', () => { if (document.hidden && Run.active) G.voided = true; });
 window.addEventListener('beforeunload', e => { if (Run.active) { e.preventDefault(); e.returnValue = ''; } });
 
+/* Each game has its own address: this page with #levels or #sprint at the end. It opens the start page with that game marked. */
+const LINKS = { levels: '#modeLevels', sprint: '#modeSprint' };
+function openHash() {
+  if (Run.active) return;
+  const h = location.hash.slice(1), sel = LINKS[h];
+  if (!sel) return Nav.go(h === 'results' || h === 'guide' ? h : 'home');
+  Nav.go('home');
+  try { history.replaceState(null, '', '#' + h); } catch (e) { }
+  const el = $(sel); el.classList.add('linked'); el.scrollIntoView({ block: 'start' });
+}
+window.addEventListener('hashchange', openHash);
+
 Theme.init();
-Nav.go('home');
+openHash();
 </script>
 <script>
 /* ============================================================
