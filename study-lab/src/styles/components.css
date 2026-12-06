@@ -17,6 +17,9 @@
   flex-wrap: wrap;
 }
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-family);
   font-weight: 550;
   font-size: 16px;
@@ -28,6 +31,26 @@
 }
 .brand:hover {
   color: var(--accent-ink);
+}
+/* The Newton School of Technology logo, the file and the size newtonschool.co uses in its
+   header (104 by 26). White in the dark theme. */
+.nst-logo {
+  display: block;
+  width: 104px;
+  height: 26px;
+  flex: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .nst-logo {
+    filter: brightness(0) invert(1);
+  }
+}
+:root[data-theme='dark'] .nst-logo {
+  filter: brightness(0) invert(1);
+}
+.brand-name {
+  padding-left: 12px;
+  border-left: 1px solid var(--hairline-2);
 }
 /* Tab list */
 .nav {
