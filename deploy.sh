@@ -6,7 +6,8 @@
 set -e
 cd "$(dirname "$0")"
 for lab in attention-lab disturbance-lab working-memory-lab thinking-fast-and-slow-lab \
-           expert-novice-lab how-the-mind-learns-lab derivation-lab replicated-experiments-lab; do
+           expert-novice-lab how-the-mind-learns-lab derivation-lab learning-to-read-lab \
+           replicated-experiments-lab; do
   cp "$lab/$lab.html" site/
 done
 
