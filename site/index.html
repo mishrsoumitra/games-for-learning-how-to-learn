@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning How to Learn Labs</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath transform='translate(6.155 2)' fill-rule='evenodd' clip-rule='evenodd' d='M3.42083 0H14.3964V3.15592H3.42083V7.66437L7.09399 7.66437H9.56716C11.8618 7.66437 13.9815 8.43367 15.695 9.73482L22.1014 3.15592H17.0306V0H24.2745H27.3477V3.15592V10.5949H24.2745V5.38749L17.8681 11.9664C19.1351 13.726 19.8842 15.9028 19.8842 18.2592V26.1855L19.8842 30.8681C22.5413 28.9275 24.2745 25.7398 24.2745 22.1365V13.2999H27.3477V22.1365C27.3477 29.7931 21.3035 36 13.8477 36C6.39181 36 0.347656 29.7931 0.347656 22.1365V3.15592V0H3.42083ZM3.42083 22.1365V10.8203H7.09399H9.56716C13.5679 10.8203 16.8111 14.1508 16.8111 18.2592L16.8111 26.1855L16.8111 32.4054C15.8717 32.6909 14.8771 32.8441 13.8477 32.8441C8.08908 32.8441 3.42083 28.0501 3.42083 22.1365Z' fill='%230673F9'/%3E%3C/svg%3E">
 <meta name="description" content="Nine labs for the Learning How to Learn course at Newton School of Technology. Measure your own attention, working memory and thinking.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
@@ -54,15 +55,17 @@ body{
   position:sticky;top:0;z-index:20;background:var(--bg-subtle-primary-default);
   border-bottom:1px solid var(--border-subtle-primary-default);padding:12px clamp(16px,4vw,40px);
 }
-.crown-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
+.crown-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
 .brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
-.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--bg-emphasis-brand-default);display:grid;grid-template-columns:7px 7px;gap:3px;place-content:center;flex:none}
-.brand-mark i{display:block;width:7px;height:7px;border-radius:2px;background:var(--text-emphasis-white-default)}
-.brand-mark i:nth-child(2),.brand-mark i:nth-child(3){opacity:.55}
-.brand-name{font-size:16px;line-height:20px;font-weight:550}
-.school{font-size:12px;line-height:18px;color:var(--text-emphasis-secondary-default);text-align:right}
+/* The Newton School of Technology logo, the file and the size newtonschool.co uses in its header (104 by 26). White in the dark theme. */
+.nst-logo{display:block;width:104px;height:26px;flex:none}
+@media (prefers-color-scheme:dark){.nst-logo{filter:brightness(0) invert(1)}}
+.brand-name{font-size:16px;line-height:20px;font-weight:550;padding-left:12px;border-left:1px solid var(--border-moderate-primary-default)}
+.school{font-size:14px;line-height:22px;font-weight:500;color:var(--text-emphasis-primary-default);text-decoration:none;white-space:nowrap}
+.school:hover{color:var(--text-emphasis-brand-default)}
 
-main{max-width:1160px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,4vw,40px) 80px}
+body{display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,4vw,40px) 80px}
 
 /* hero */
 .overline{font-size:11px;line-height:16px;font-weight:550;letter-spacing:2px;text-transform:uppercase;color:var(--text-emphasis-brand-default);margin:0 0 16px}
@@ -127,6 +130,13 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
 @keyframes keep-drop{0%,30%,100%{transform:translateY(0)}10%{transform:translateY(-4px)}20%{transform:translateY(2px)}}
 @keyframes keep-pop{50%{transform:scale(1.12)}}
 
+/* footer, as on newtonschool.co: the grey band, the logo, small grey text */
+.foot{background:var(--bg-subtle-secondary-default);padding:40px clamp(16px,4vw,40px)}
+.foot-in{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.foot p{margin:0;max-width:62ch;font-size:12px;line-height:160%;font-weight:500;letter-spacing:.1px;color:var(--text-emphasis-secondary-default)}
+.foot a{color:var(--text-emphasis-brand-default);text-decoration:none;font-weight:550}
+.foot a:hover{text-decoration:underline}
+
 @media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.keep-list{grid-template-columns:1fr}}
 @media (max-width:620px){.keep{padding:16px;margin-top:24px}.keep-list li{padding:12px}.labs{grid-template-columns:1fr}.school{display:none}.section-title{margin-top:40px}}
 @media (prefers-reduced-motion:reduce){.lab,.keep-list li{transition:none}.keep,.keep *,.keep *::after{animation:none!important}}
@@ -136,10 +146,10 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
 <header class="crown">
   <div class="crown-in">
     <a class="brand" href="./" aria-label="Learning How to Learn Labs home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <img class="nst-logo" src="nst-logo.png" alt="Newton School of Technology" width="104" height="26">
       <span class="brand-name">Learning How to Learn Labs</span>
     </a>
-    <span class="school">Newton School of Technology</span>
+    <a class="school" href="https://www.newtonschool.co/newton-school-of-technology-nst">newtonschool.co</a>
   </div>
 </header>
 <main>
@@ -248,5 +258,11 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
     </a></li>
   </ol>
 </main>
+<footer class="foot">
+  <div class="foot-in">
+    <img class="nst-logo" src="nst-logo.png" alt="Newton School of Technology" width="104" height="26" loading="lazy">
+    <p>These labs are for the Learning How to Learn course at Newton School of Technology. To know more about the school, go to <a href="https://www.newtonschool.co/newton-school-of-technology-nst">newtonschool.co</a>.</p>
+  </div>
+</footer>
 </body>
 </html>
