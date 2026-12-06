@@ -6,6 +6,8 @@ Each game has its own folder, with a README that says what the student does, wha
 
 All of them use Newton School's [grauity](https://github.com/Newton-School/grauity) design system, written out as plain HTML and CSS: the Mona Sans font, grauity's colour tokens for the light and dark themes, and its sizes for type, buttons, tabs, chips, text fields, tables and dialogs. The colours of the experiments themselves (the Stroop words, the coloured squares, the chess board) are not part of the theme and were left as they were.
 
+Every page has the Newton School of Technology logo at the left of its header, then a thin line, then the name of the lab. The logo is the school's own file, taken from [newtonschool.co](https://www.newtonschool.co/newton-school-of-technology-nst) and shown at the size the school's site uses (104 by 26). It turns white in the dark theme. The small icon in the browser tab is the school's own too. In the nine single-file labs the logo is embedded in the file, so it still shows offline.
+
 ## Where to play them
 
 All of them are live at **https://learning-how-to-learn-labs.vercel.app** (checked on 6 December 2026: every page loads, and every hosted file matches the file in this repository).
