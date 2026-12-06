@@ -28,6 +28,19 @@ All of them are live at **https://learning-how-to-learn-labs.vercel.app** (check
 
 The old address, site-fawn-nu-68.vercel.app, still works too.
 
+## How the site works offline
+
+The hosted site keeps a copy of itself on the student's device. The first time a student opens any page, the browser downloads every lab once (about 1 MB). After that, every page load and every refresh is answered from the device. No request goes to the server, and the site opens with no internet at all.
+
+- **When a student gets a new version.** The browser asks the server whether the site has changed at most once an hour. That hour is the expiry time. If you have deployed since, the browser downloads the new files in the background and the student sees them on their next page load. A page that is open is never reloaded, so a student in the middle of a test loses nothing.
+- **Where the expiry time is set.** It is the `max-age=3600` (seconds) on `/sw.js` and `/study-lab/sw.js` in [`site/vercel.json`](site/vercel.json). A browser never waits more than 24 hours, whatever number you put there.
+- **How a deploy marks a new version.** `./deploy.sh` runs [`pwa/build.mjs`](pwa/build.mjs). It adds two lines to every page in `site/` (a link to the web manifest and the script that starts the service worker) and writes `site/sw.js` with a version made from the content of every file. So the copies in `site/` differ from the lab files by those two lines. Change any file, deploy, and the version changes by itself.
+- **Why the first download is slow on purpose.** Each browser waits a random time, up to two minutes, and then fetches one file at a time. A hall of students opening the site in the same minute then does not send one burst of requests from the same campus address.
+- **Study Lab** has its own service worker ([`study-lab/sw/sw.js`](study-lab/sw/sw.js)) and follows the same rules.
+- **To check it,** run `node pwa/build.mjs && node pwa/test.mjs`. The test opens the site in Chrome, counts the requests the server gets, switches the server off, and makes a second deploy.
+
+Results were always kept only on the student's device. That has not changed.
+
 All text in the games follows the plain teacher's voice used in the lecture decks: short sentences, ordinary words, questions before answers, and instructions that tell the student to do something. Every research claim in the games and in the READMEs was checked against the primary paper. Where a paper could not be opened, the claim says so. The Thinking, Fast and Slow Lab and Study Lab have not had that audit yet, and their READMEs say so.
 
 ## A link for every game

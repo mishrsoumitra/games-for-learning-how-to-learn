@@ -595,6 +595,7 @@ pre{font-family:var(--font-family-code);font-size:14px;line-height:20px;backgrou
   .wave.live i{animation:none!important}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest" data-offline>
 </head>
 <body>
 <header class="crown">
@@ -1951,5 +1952,6 @@ go(VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
   });
 })();
 </script>
+<script data-offline>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'all'}).catch(function(){})})</script>
 </body>
 </html>

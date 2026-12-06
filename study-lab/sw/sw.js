@@ -1,13 +1,26 @@
 /* Study Lab service worker.
    Filled in at build time by vite.config.ts (version, base path and the list of built files).
-   Strategy: precache every built file on install; serve hashed assets from the cache; for page
-   navigations try the network first and fall back to the cached shell, so the app opens
-   offline. Old caches are removed on activate. Nothing is fetched from other origins. */
+   Strategy: precache every built file on install; serve hashed assets and page navigations
+   from the cache, so a page load or refresh sends no request and the app opens offline. A new
+   deploy changes the version; the browser re-reads sw.js once its HTTP expiry has passed
+   (max-age in site/vercel.json), installs the new files and removes the old cache. Nothing is
+   fetched from other origins. */
 
 const VERSION = __VERSION__;
 const BASE = __BASE__;
 const PRECACHE = __PRECACHE__;
 const CACHE = `study-lab-${VERSION}`;
+
+/* The host answers /study-lab/ with a redirect to /study-lab, and a browser refuses to show a
+   page from a response that was redirected. A copy with the same body and headers is accepted. */
+function withoutRedirect(response) {
+  if (!response.redirected) return response;
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -41,15 +54,10 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(BASE, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(BASE).then((hit) => hit || Response.error())),
+      caches
+        .open(CACHE)
+        .then((cache) => cache.match(BASE))
+        .then((hit) => (hit ? withoutRedirect(hit) : fetch(request))),
     );
     return;
   }

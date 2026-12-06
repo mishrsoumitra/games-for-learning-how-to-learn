@@ -163,6 +163,7 @@ section{scroll-margin-top:72px}
   color:var(--text-emphasis-brand-default);background:var(--bg-subtle-primary-default);border:1px solid var(--border-subtle-brand-default)}
 .copy:hover{background:var(--bg-subtle-brand-default)}
 </style>
+<link rel="manifest" href="manifest.webmanifest" data-offline>
 </head>
 <body>
 <header class="crown">
@@ -460,5 +461,6 @@ document.addEventListener('click', async e => {
   b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1600);
 });
 </script>
+<script data-offline>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'all'}).catch(function(){})})</script>
 </body>
 </html>

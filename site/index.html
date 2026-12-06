@@ -143,6 +143,7 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
 @media (max-width:620px){.keep{padding:16px;margin-top:24px}.keep-list li{padding:12px}.labs{grid-template-columns:1fr}.school{display:none}.section-title{margin-top:40px;flex-direction:column;align-items:flex-start;gap:4px}}
 @media (prefers-reduced-motion:reduce){.lab,.keep-list li{transition:none}.keep,.keep *,.keep *::after{animation:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest" data-offline>
 </head>
 <body>
 <header class="crown">
@@ -266,5 +267,6 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
     <p>These labs are for the Learning How to Learn course at Newton School of Technology. To know more about the school, go to <a href="https://www.newtonschool.co/newton-school-of-technology-nst">newtonschool.co</a>.</p>
   </div>
 </footer>
+<script data-offline>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'all'}).catch(function(){})})</script>
 </body>
 </html>

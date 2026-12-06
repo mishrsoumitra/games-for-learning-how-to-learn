@@ -26,6 +26,9 @@ async function register(): Promise<void> {
       `${import.meta.env.BASE_URL}sw.js`,
       {
         scope: import.meta.env.BASE_URL,
+        // Honour the max-age on sw.js (site/vercel.json), so the browser asks the server
+        // for a new version at most once per expiry period, not on every page load.
+        updateViaCache: 'all',
       },
     );
     if (registration.waiting && navigator.serviceWorker.controller) {

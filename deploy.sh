@@ -17,5 +17,9 @@ done
 rm -rf site/study-lab
 cp -R study-lab/dist site/study-lab
 
+# Offline copy: add the service worker lines to every page and write site/sw.js with a new
+# version, so students' browsers keep the site on the device and fetch it again after this deploy.
+node pwa/build.mjs
+
 cd site
 npx --yes vercel deploy --prod --yes

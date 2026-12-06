@@ -444,6 +444,7 @@ td b{color:var(--ink);font-weight:550}
 }
 @media (prefers-reduced-motion:reduce){.view{animation:none}.btn,.game-card{transition:none}}
 </style>
+<link rel="manifest" href="manifest.webmanifest" data-offline>
 </head>
 <body>
 
@@ -1398,5 +1399,6 @@ openHash();
   });
 })();
 </script>
+<script data-offline>if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'all'}).catch(function(){})})</script>
 </body>
 </html>
