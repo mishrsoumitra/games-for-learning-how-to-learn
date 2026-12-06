@@ -16,6 +16,50 @@
   row-gap: 8px;
   flex-wrap: wrap;
 }
+/* Back and All labs, at the start of the header */
+.way {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.way-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--hairline-2);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0.016px;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.way-btn:hover {
+  background: var(--bg-subtle-primary-hover);
+  color: var(--ink);
+}
+.way-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .brand {
   display: flex;
   align-items: center;
@@ -898,6 +942,19 @@ dialog.modal::backdrop {
 }
 
 @media (max-width: 560px) {
+  /* Back, All labs and the logo share one row on a phone; the page heading names the lab. */
+  .app-header-inner {
+    gap: 10px;
+  }
+  .brand-name {
+    display: none;
+  }
+  .way-btn {
+    padding: 0 8px 0 6px;
+    font-size: 12px;
+    line-height: 18px;
+    gap: 4px;
+  }
   .compare {
     grid-template-columns: 1fr;
   }

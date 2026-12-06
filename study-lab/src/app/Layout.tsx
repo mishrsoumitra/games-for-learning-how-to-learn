@@ -1,9 +1,10 @@
 import { Suspense, useEffect } from 'react';
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import { Loading } from '../components/Loading.tsx';
 import { useDataStatus } from '../data/repo.ts';
 import { applyUpdate, useUpdateReady } from './serviceWorker.ts';
 import { useThemeSync } from './theme.ts';
+import { ALL_LABS_URL, parentPath } from './wayOut.ts';
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -19,6 +20,13 @@ export function Layout() {
   const status = useDataStatus();
   const updateReady = useUpdateReady();
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const goBack = () => {
+    const up = parentPath(location.pathname);
+    if (up === null) window.location.assign(ALL_LABS_URL);
+    else void navigate(up);
+  };
 
   useEffect(() => {
     // Move keyboard focus to the page content on navigation, for screen readers.
@@ -33,6 +41,24 @@ export function Layout() {
       </a>
       <header className="app-header">
         <div className="app-header-inner">
+          <div className="way">
+            <button type="button" className="way-btn" title="Go back one step" onClick={goBack}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M9.5 3.5 5 8l4.5 4.5" />
+              </svg>
+              Back
+            </button>
+            <a
+              className="way-btn"
+              href={ALL_LABS_URL}
+              title="Go to the page that lists all the labs"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2.5 7.5 8 2.5l5.5 5v6h-3.5v-4H6v4H2.5z" />
+              </svg>
+              All labs
+            </a>
+          </div>
           <Link className="brand" to="/">
             <img
               className="nst-logo"

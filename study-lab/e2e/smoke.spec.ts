@@ -35,6 +35,19 @@ test.describe('app shell', () => {
     await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
   });
 
+  test('Back goes one step up and All labs points at the list of labs', async ({ page }) => {
+    await page.goto('./results/class');
+    const back = page.getByRole('button', { name: 'Back', exact: true });
+    await back.click();
+    await expect(page.getByRole('heading', { name: 'Felt versus worked' })).toBeVisible();
+    await back.click();
+    await expect(page.getByRole('heading', { name: 'Mixed or blocked' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'All labs', exact: true })).toHaveAttribute(
+      'href',
+      '/',
+    );
+  });
+
   test('a deep link reloads to the right page', async ({ page }) => {
     await page.goto('./activities/retrieval');
     await expect(page.getByRole('heading', { name: 'Reread or recall' })).toBeVisible();
