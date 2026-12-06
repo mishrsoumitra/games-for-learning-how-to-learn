@@ -8,7 +8,7 @@ All of them use Newton School's [grauity](https://github.com/Newton-School/graui
 
 ## Where to play them
 
-All of them are live at **https://learning-how-to-learn-labs.vercel.app** (checked on 3 December 2026: every page loads, and every hosted file matches the file in this repository).
+All of them are live at **https://learning-how-to-learn-labs.vercel.app** (checked on 6 December 2026: every page loads, and every hosted file matches the file in this repository).
 
 | Lab | Play it | Folder and README | Lecture | What the student measures |
 |---|---|---|---|---|
