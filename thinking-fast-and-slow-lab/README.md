@@ -46,7 +46,7 @@ Set the whole tour as homework before the lecture that names the two systems, an
 
 ## How it is built
 
-- One file, no network. Fonts (Bodoni Moda, Jost) embedded as base64; the same palette, result-sheet layout, confidence tiers and export as the other labs. Red marks System 1 and steel blue marks System 2 throughout.
+- One file, no network. The font (Mona Sans) is embedded as base64; the same grauity colours, result-sheet layout, confidence tiers and export as the other labs. Blue marks System 1 and purple marks System 2 throughout.
 - Every station is an async function built from a small set of cards (choose, number, range, letter, scale, slider, continue) whose handlers are bound before the card is painted, so a fast tap is never lost, and whose waits and inputs can be aborted, so Stop, Esc, leaving full screen or navigating away unwinds cleanly and saves the finished stations.
 - Reaction times use the event's own timestamp against the card's paint time (two animation frames after render). The Stroop word is drawn with theme-aware ink colours so yellow reads on both grounds.
 - The wheel is an SVG disc rotated by a CSS transition to a rigged stop; the Müller-Lyer figure is SVG redrawn on every slider move; the noises are Web Audio (white noise through a high-pass filter with a buzzing square wave and a slow tremolo for the harsh sound; the same noise through a low-pass filter at well under half the gain for the soft one).

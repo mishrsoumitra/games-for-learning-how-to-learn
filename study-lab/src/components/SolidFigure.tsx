@@ -17,7 +17,7 @@ function label(x: number, y: number, text: string) {
       fontSize={14}
       fill="var(--ink)"
       textAnchor="middle"
-      fontFamily="var(--font-text)"
+      fontFamily="var(--font-family)"
     >
       {text}
     </text>

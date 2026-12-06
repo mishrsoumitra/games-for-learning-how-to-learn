@@ -20,7 +20,7 @@ for (const { name, size, pad } of sizes) {
   const offset = Math.round(size * pad);
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(
-    `<!doctype html><html><body style="margin:0;background:#151C2A;width:${size}px;height:${size}px;overflow:hidden">` +
+    `<!doctype html><html><body style="margin:0;background:#0673F9;width:${size}px;height:${size}px;overflow:hidden">` +
       `<div style="position:absolute;left:${offset}px;top:${offset}px;width:${inner}px;height:${inner}px">${svg.replace('<svg ', `<svg width="${inner}" height="${inner}" `)}</div></body></html>`,
   );
   const png = await page.screenshot({

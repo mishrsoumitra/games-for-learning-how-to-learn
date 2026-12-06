@@ -4,6 +4,8 @@ Games for the *Learning How to Learn* course at Newton School of Technology. In 
 
 Each game has its own folder, with a README that says what the student does, what they get back, and the research and theory the game is based on. The eight labs are one HTML file each, with their fonts embedded, so they run offline, can be sent as an attachment or hosted anywhere, and keep results only on the student's device (local storage, with CSV and JSON export). Study Lab is a React app.
 
+All of them use Newton School's [grauity](https://github.com/Newton-School/grauity) design system, written out as plain HTML and CSS: the Mona Sans font, grauity's colour tokens for the light and dark themes, and its sizes for type, buttons, tabs, chips, text fields, tables and dialogs. The colours of the experiments themselves (the Stroop words, the coloured squares, the chess board) are not part of the theme and were left as they were.
+
 ## Where to play them
 
 All of them are live at **https://learning-how-to-learn-labs.vercel.app** (checked on 3 December 2026: every page loads, and every hosted file matches the file in this repository).

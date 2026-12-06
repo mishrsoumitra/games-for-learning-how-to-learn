@@ -43,7 +43,7 @@ The large replication projects were read first: the Open Science Collaboration (
 
 ## What the student gets back
 
-After each station a card draws the student's result in red next to the published result in grey, says what happened in one line, names the experiment, and ends with what it means for studying. The fast stations show a running count and the longest run without a mistake. The result sheet counts the stations where the published result showed up in the student's own data. It does not rank the size of an effect: Hedge, Powell and Sumner (2018) show that these tasks are reliable for groups and not for comparing one person with another, and the guide says so.
+After each station a card draws the student's result in blue next to the published result in grey, says what happened in one line, names the experiment, and ends with what it means for studying. The fast stations show a running count and the longest run without a mistake. The result sheet counts the stations where the published result showed up in the student's own data. It does not rank the size of an effect: Hedge, Powell and Sumner (2018) show that these tasks are reliable for groups and not for comparing one person with another, and the guide says so.
 
 ## The research behind it (opened 23 November 2026)
 
@@ -64,7 +64,7 @@ After each station a card draws the student's result in red next to the publishe
 ## How it is built
 
 - Assembled from `how-the-mind-learns-lab.html`: same head, styles, engine, results and export. The stations script, the guide and the home text are new. Results are stored under their own key.
-- New pieces: `press()` for fast trials with keys and big buttons, `rtBlock()` for a run of them with a score line, `youVs()` for red and grey bars, `lineChart()` for the two curves, an animation-frame loop for the letter stream.
+- New pieces: `press()` for fast trials with keys and big buttons, `rtBlock()` for a run of them with a score line, `youVs()` for blue and grey bars, `lineChart()` for the two curves, an animation-frame loop for the letter stream.
 - Tested 23 November 2026 in headless Chrome: a bot played all fourteen stations through the real buttons with no console errors, a result sheet with sample data was looked at, and five game cards were looked at on phone width.
 
 ## Not built, and why

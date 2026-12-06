@@ -35,7 +35,7 @@ Open the page on the projector, choose *Projector*, one list per round, all four
 
 ## How it is built
 
-- One file, no network. Fonts (Bodoni Moda, Jost) embedded as base64; the same palette, result-sheet layout, confidence tiers and export as the other two labs.
+- One file, no network. The font (Mona Sans) is embedded as base64; the same grauity colours, result-sheet layout, confidence tiers and export as the other two labs.
 - Each list is an async flow (intro, countdown, present, respond, feedback) whose waits and inputs can be aborted, so Stop, Esc, leaving full screen or navigating away unwinds cleanly, stops the sound and the voice, and saves a partial run when there is enough to score.
 - The noise is a Web Audio buffer source with a gain ramp. The voice is `speechSynthesis`, with a silent unlock utterance spoken inside the start tap so phones allow the later ones. The pulse for Round 4 is visual only, so that round adds no sound of its own.
 - The digit row sizes itself to the panel with container query units, so seven or ten digits fit a phone, a laptop and a projector.

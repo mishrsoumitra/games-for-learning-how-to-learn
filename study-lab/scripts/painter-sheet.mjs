@@ -25,7 +25,7 @@ function shapeToSvg(s, outline) {
 }
 
 let html =
-  '<!doctype html><html><body style="margin:0;padding:16px;background:#E2E5E9;font:14px Jost,sans-serif;color:#151C2A">';
+  '<!doctype html><html><body style="margin:0;padding:16px;background:#FFFFFF;font:14px system-ui,sans-serif;color:#16191D">';
 for (const painter of PAINTERS) {
   html += `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="width:120px"><b>${painter.name}</b><br><small>${painter.shape}, ${painter.palette}, ${painter.layout}, ${painter.fill}</small></div>`;
   for (let i = 0; i < 4; i++) {
