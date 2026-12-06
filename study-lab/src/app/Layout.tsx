@@ -34,7 +34,14 @@ export function Layout() {
       <header className="app-header">
         <div className="app-header-inner">
           <Link className="brand" to="/">
-            Study Lab
+            <img
+              className="nst-logo"
+              src={`${import.meta.env.BASE_URL}nst-logo.png`}
+              alt="Newton School of Technology"
+              width={104}
+              height={26}
+            />
+            <span className="brand-name">Study Lab</span>
           </Link>
           <nav className="nav" aria-label="Main">
             {NAV.map((item) => (
