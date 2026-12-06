@@ -93,11 +93,42 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
 .lab .what{margin:0;font-size:14px;line-height:22px;color:var(--text-emphasis-secondary-default);flex:1}
 .lab .open{margin-top:8px;font-size:14px;line-height:22px;font-weight:550;letter-spacing:.4px;color:var(--text-emphasis-brand-default)}
 
-/* closing note: grauity alert, outlined */
-.note{
-  margin:40px 0 0;padding:12px;border-radius:8px;font-size:14px;line-height:160%;
-  background:var(--bg-subtle-brand-default);border:1px solid var(--border-subtle-brand-default);color:var(--text-emphasis-primary-default);
+/* where your results go: a highlighted panel under the hero */
+.keep{
+  margin:32px 0 0;padding:20px;border-radius:12px;
+  background:var(--bg-subtle-brand-default);border:1px solid var(--border-emphasis-brand-default);
+  animation:keep-rise .5s ease-out both,keep-ring 1.4s ease-out .7s 2;
 }
+.keep-head{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}
+.keep-dot{position:relative;flex:none;width:12px;height:12px;margin-top:8px;border-radius:50%;background:var(--bg-emphasis-brand-default)}
+.keep-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--border-emphasis-brand-default);animation:keep-ping 2.4s ease-out infinite}
+.keep h2{font-size:clamp(20px,2.6vw,24px);line-height:28px;margin:0 0 4px;text-wrap:balance}
+.keep-sub{margin:0;font-size:16px;line-height:24px;color:var(--text-emphasis-primary-default)}
+.keep-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.keep-list li{
+  display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:8px;
+  background:var(--bg-subtle-primary-default);border:1px solid var(--border-subtle-brand-default);
+  animation:keep-rise .5s ease-out both;transition:border-color .2s ease-in-out;
+}
+.keep-list li:nth-child(1){animation-delay:.2s}
+.keep-list li:nth-child(2){animation-delay:.35s}
+.keep-list li:nth-child(3){animation-delay:.5s}
+.keep-list li:hover{border-color:var(--border-emphasis-brand-default)}
+.keep-icon{flex:none;width:40px;height:40px;border-radius:8px;background:var(--bg-emphasis-brand-default);display:grid;place-items:center}
+.keep-icon svg{width:24px;height:24px;fill:none;stroke:var(--text-emphasis-white-default);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.keep-icon .cut{stroke:var(--bg-emphasis-brand-default);stroke-width:6}
+.keep-icon .draw{stroke-dasharray:1;animation:keep-draw 5s ease-in-out infinite}
+.keep-list li:nth-child(2) .draw{animation-delay:.6s}
+.keep-icon .drop{animation:keep-drop 5s ease-in-out 1.2s infinite}
+.keep-list strong{display:block;font-size:16px;line-height:20px;font-weight:550;margin:0 0 4px}
+.keep-list span.say{display:block;font-size:14px;line-height:22px;color:var(--text-emphasis-secondary-default)}
+.keep-list li:hover .keep-icon{animation:keep-pop .4s ease-out}
+@keyframes keep-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes keep-ring{from{box-shadow:0 0 0 0 var(--border-subtle-brand-default)}to{box-shadow:0 0 0 12px transparent}}
+@keyframes keep-ping{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(2.6);opacity:0}}
+@keyframes keep-draw{0%,8%{stroke-dashoffset:1}24%,100%{stroke-dashoffset:0}}
+@keyframes keep-drop{0%,30%,100%{transform:translateY(0)}10%{transform:translateY(-4px)}20%{transform:translateY(2px)}}
+@keyframes keep-pop{50%{transform:scale(1.12)}}
 
 /* footer, as on newtonschool.co: the grey band, the logo, small grey text */
 .foot{background:var(--bg-subtle-secondary-default);padding:40px clamp(16px,4vw,40px)}
@@ -106,9 +137,9 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
 .foot a{color:var(--text-emphasis-brand-default);text-decoration:none;font-weight:550}
 .foot a:hover{text-decoration:underline}
 
-@media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.labs{grid-template-columns:1fr}.school{display:none}.section-title{margin-top:40px}}
-@media (prefers-reduced-motion:reduce){.lab{transition:none}}
+@media (max-width:980px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}.keep-list{grid-template-columns:1fr}}
+@media (max-width:620px){.keep{padding:16px;margin-top:24px}.keep-list li{padding:12px}.labs{grid-template-columns:1fr}.school{display:none}.section-title{margin-top:40px}}
+@media (prefers-reduced-motion:reduce){.lab,.keep-list li{transition:none}.keep,.keep *,.keep *::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -125,6 +156,30 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
   <p class="overline">Learning How to Learn · Newton School of Technology</p>
   <h1>Labs for your own head</h1>
   <p class="lead">Each lab is a set of small tests you run on yourself. Pick the one your lecture asks for. Do it alone, in a quiet place, and write down your score out of 100. Bring it to class.</p>
+
+  <section class="keep" aria-labelledby="keep-title">
+    <div class="keep-head">
+      <span class="keep-dot" aria-hidden="true"></span>
+      <div>
+        <h2 id="keep-title">Your results stay on your own phone or laptop</h2>
+        <p class="keep-sub">Nobody else sees your score unless you show it. So try every lab as many times as you like.</p>
+      </div>
+    </div>
+    <ul class="keep-list">
+      <li>
+        <span class="keep-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path class="draw" pathLength="1" d="M9 12.2l2.2 2.2L15 10"/></svg></span>
+        <div><strong>Saved on your device</strong><span class="say">Your results are kept in your own browser, on your own phone or laptop.</span></div>
+      </li>
+      <li>
+        <span class="keep-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/><path class="cut draw" pathLength="1" d="M4 3.5l16.5 17"/><path class="draw" pathLength="1" d="M4 3.5l16.5 17"/></svg></span>
+        <div><strong>Nothing is sent anywhere</strong><span class="say">The labs do not send your answers or your scores to anyone.</span></div>
+      </li>
+      <li>
+        <span class="keep-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 15.5v3a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-3"/><path class="drop" d="M12 3.5v11.5M7.5 10.5L12 15l4.5-4.5"/></svg></span>
+        <div><strong>Export your results to a file</strong><span class="say">Each lab can export your results as a file. Keep it, or bring it to class.</span></div>
+      </li>
+    </ul>
+  </section>
 
   <div class="section-title">
     <h2>The labs</h2>
@@ -202,8 +257,6 @@ h2{font-size:24px;line-height:28px;font-weight:550;letter-spacing:0;margin:0}
       <span class="open">Open the lab →</span>
     </a></li>
   </ol>
-
-  <p class="note">Your results stay on your own phone or laptop. Nothing is sent anywhere. Each lab can export your results as a file.</p>
 </main>
 <footer class="foot">
   <div class="foot-in">
