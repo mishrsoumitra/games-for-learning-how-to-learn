@@ -1,0 +1,47 @@
+[
+ {
+  "title": "Part 1 · Guessing how long things take",
+  "sub": "How good are we at judging time before we spend it?",
+  "games": [
+   "tm-minutes-saved",
+   "tm-first-number",
+   "tm-whole-and-parts",
+   "tm-thesis-deadline"
+  ]
+ },
+ {
+  "title": "Part 2 · Changing tasks and being interrupted",
+  "sub": "What does it cost to do two things, or to be stopped in the middle?",
+  "games": [
+   "tm-two-rules",
+   "tm-seven-steps",
+   "tm-follow-and-brake"
+  ]
+ },
+ {
+  "title": "Part 3 · Goals, the finish line and reminders",
+  "sub": "What makes us do more, and remember to do it?",
+  "games": [
+   "tm-target",
+   "tm-progress-bar",
+   "tm-circles"
+  ]
+ },
+ {
+  "title": "Part 4 · Now or later",
+  "sub": "How do we choose between today and tomorrow?",
+  "games": [
+   "tm-now-or-later",
+   "tm-urgent"
+  ]
+ },
+ {
+  "title": "Part 5 · Speed, sleep, and the claims that did not hold up",
+  "sub": "What do we pay for rushing, and which famous claims are wrong?",
+  "games": [
+   "tm-beat-the-bar",
+   "tm-sleep",
+   "tm-held-or-failed"
+  ]
+ }
+]

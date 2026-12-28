@@ -11,6 +11,10 @@ for lab in attention-lab disturbance-lab working-memory-lab thinking-fast-and-sl
   cp "$lab/$lab.html" site/
 done
 
+# Time Management Lab: every game is a page of its own, built from time-management-lab/src/.
+node time-management-lab/build.mjs
+cp time-management-lab/time-management-lab.html time-management-lab/tm-*.html site/
+
 # Study Lab (React app). npm ci installs the exact locked versions; the audit fails the
 # deploy if any dependency has a known vulnerability.
 ( cd study-lab && npm ci && npm run audit && npm run build )
