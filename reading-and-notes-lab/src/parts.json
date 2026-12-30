@@ -1,0 +1,60 @@
+[
+ {
+  "title": "Part 1 · Reading a book",
+  "sub": "What makes a page easy to follow, and how fast can you go?",
+  "games": [
+   "rn-title-first",
+   "rn-two-games",
+   "rn-two-speeds",
+   "rn-how-it-works"
+  ]
+ },
+ {
+  "title": "Part 2 · Reading a textbook",
+  "sub": "What can you do while you read so that more of it stays?",
+  "games": [
+   "rn-guess-first",
+   "rn-why",
+   "rn-rate-then-test",
+   "rn-worked-example"
+  ]
+ },
+ {
+  "title": "Part 3 · Reading a research paper",
+  "sub": "Where do readers go wrong with the graphs and the numbers?",
+  "games": [
+   "rn-paper-order",
+   "rn-two-bars",
+   "rn-inside-the-bar",
+   "rn-positive-test",
+   "rn-p-value"
+  ]
+ },
+ {
+  "title": "Part 4 · Reading a technical document and code",
+  "sub": "What do you keep when you skim, and what makes code easy to read?",
+  "games": [
+   "rn-half-the-time",
+   "rn-names"
+  ]
+ },
+ {
+  "title": "Part 5 · Taking notes",
+  "sub": "What do notes do for you, and what gets in their way?",
+  "games": [
+   "rn-notes-and-review",
+   "rn-messages",
+   "rn-table-or-list",
+   "rn-draw-or-write"
+  ]
+ },
+ {
+  "title": "Part 6 · Studying in general, and the claims that did not hold up",
+  "sub": "How well do you know what you know, and which famous advice is wrong?",
+  "games": [
+   "rn-sure-now-or-later",
+   "rn-what-students-do",
+   "rn-held-or-failed"
+  ]
+ }
+]
