@@ -1,0 +1,133 @@
+/* ============================================================
+   Time Management Lab — tokens
+   Newton School's grauity design system (github.com/Newton-School/grauity).
+   First the colour ramps, then the light and dark semantic tokens, then this
+   lab's own names, each pointing at a grauity token.
+   ============================================================ */
+:root{
+  color-scheme:light;
+  /* colour ramps */
+  --neutral-0:#FFFFFF; --neutral-100:#F6F7F9; --neutral-200:#EDEFF3; --neutral-300:#E1E5EA; --neutral-400:#C9CFD9; --neutral-500:#B2B9C7; --neutral-600:#8C95A6; --neutral-700:#5B6271; --neutral-750:#30363D; --neutral-800:#23282F; --neutral-900:#16191D; --neutral-1000:#0B0C0E;
+  --brand-0:#E5F1FF; --brand-100:#C2DDFF; --brand-200:#94C4FF; --brand-300:#61A8FF; --brand-400:#2989FF; --brand-500:#0673F9; --brand-600:#005ED1; --brand-700:#004599; --brand-800:#003270; --brand-900:#002452;
+  --error-0:#FFE5E7; --error-100:#FBBBBF; --error-200:#FA9499; --error-300:#F8636B; --error-400:#EE3F44; --error-500:#D22D3A; --error-600:#A01B22; --error-700:#7E1219; --error-800:#63080D; --error-900:#4A040A;
+  --success-0:#D9FCED; --success-100:#ACF7D3; --success-200:#7EE7B8; --success-300:#50CE99; --success-400:#13B97C; --success-500:#009965; --success-600:#007A51; --success-700:#005C3D; --success-800:#003D29; --success-900:#002D1E;
+  --warning-0:#FFF1E5; --warning-100:#FFD2BA; --warning-200:#FFB286; --warning-300:#FD9254; --warning-400:#F37216; --warning-500:#DE5A02; --warning-600:#A83E00; --warning-700:#802D00; --warning-800:#5C1F00; --warning-900:#441704;
+  --yellow-0:#FFF3D6; --yellow-100:#FFE4AD; --yellow-200:#FFD580; --yellow-300:#FEC553; --yellow-400:#FEB000; --yellow-500:#F59700; --yellow-600:#D17300; --yellow-700:#944500; --yellow-800:#5C2900; --yellow-900:#3D1A00;
+  --purple-0:#F5E5FF; --purple-100:#E1D1FF; --purple-200:#CEBCFE; --purple-300:#B49DFE; --purple-400:#967CFD; --purple-500:#7B55EE; --purple-600:#6138D3; --purple-700:#46279B; --purple-800:#331D72; --purple-900:#221056;
+  --font-family:"Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-family-code:"Fira Code",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* semantic tokens, light theme */
+  --bg-subtle-primary-default:var(--neutral-0); --bg-subtle-primary-hover:var(--neutral-100); --bg-subtle-primary-disabled:var(--neutral-200);
+  --bg-subtle-invert-primary-default:var(--neutral-1000); --bg-subtle-invert-primary-hover:var(--neutral-900); --bg-subtle-invert-primary-disabled:var(--neutral-500);
+  --bg-subtle-secondary-default:var(--neutral-100); --bg-subtle-invert-secondary-default:var(--neutral-900); --bg-subtle-tertiary-default:var(--neutral-200);
+  --bg-subtle-invert-tertiary-default:var(--neutral-800); --bg-subtle-brand-default:var(--brand-0); --bg-subtle-success-default:var(--success-0);
+  --bg-subtle-error-default:var(--error-0); --bg-subtle-warning-default:var(--warning-0); --bg-subtle-yellow-default:var(--yellow-0);
+  --bg-subtle-purple-default:var(--purple-0); --bg-emphasis-brand-default:var(--brand-500); --bg-emphasis-brand-hover:var(--brand-400);
+  --bg-emphasis-brand-disabled:var(--brand-200); --bg-emphasis-success-default:var(--success-500); --bg-emphasis-success-hover:var(--success-400);
+  --bg-emphasis-success-disabled:var(--success-200); --bg-emphasis-error-default:var(--error-500); --bg-emphasis-error-hover:var(--error-400);
+  --bg-emphasis-error-disabled:var(--error-200); --bg-emphasis-warning-default:var(--warning-400); --bg-emphasis-warning-hover:var(--warning-300);
+  --bg-emphasis-warning-disabled:var(--warning-200); --bg-emphasis-yellow-default:var(--yellow-500); --bg-emphasis-yellow-hover:var(--yellow-400);
+  --bg-emphasis-yellow-disabled:var(--yellow-200); --bg-emphasis-purple-default:var(--purple-600); --bg-emphasis-purple-hover:var(--purple-500);
+  --bg-emphasis-purple-disabled:var(--purple-200);
+  --text-emphasis-primary-default:var(--neutral-900); --text-emphasis-primary-disabled:var(--neutral-600); --text-emphasis-invert-primary-default:var(--neutral-0);
+  --text-emphasis-invert-primary-disabled:var(--neutral-500); --text-emphasis-secondary-default:var(--neutral-700); --text-emphasis-secondary-disabled:var(--neutral-400);
+  --text-emphasis-white-default:var(--neutral-0); --text-emphasis-white-disabled:var(--neutral-100); --text-emphasis-brand-default:var(--brand-500);
+  --text-emphasis-brand-disabled:var(--brand-200); --text-emphasis-success-default:var(--success-600); --text-emphasis-success-disabled:var(--success-200);
+  --text-emphasis-error-default:var(--error-500); --text-emphasis-error-disabled:var(--error-200); --text-emphasis-warning-default:var(--warning-500);
+  --text-emphasis-warning-disabled:var(--warning-200); --text-emphasis-yellow-default:var(--yellow-600); --text-emphasis-yellow-disabled:var(--yellow-200);
+  --text-emphasis-purple-default:var(--purple-600); --text-emphasis-purple-disabled:var(--purple-200);
+  --border-subtle-primary-default:var(--neutral-300); --border-subtle-primary-disabled:var(--neutral-200); --border-subtle-invert-primary-default:var(--neutral-750);
+  --border-subtle-invert-primary-disabled:var(--neutral-800); --border-subtle-brand-default:var(--brand-300); --border-subtle-brand-disabled:var(--brand-100);
+  --border-subtle-success-default:var(--success-100); --border-subtle-success-disabled:var(--success-100); --border-subtle-error-default:var(--error-100);
+  --border-subtle-error-disabled:var(--error-100); --border-subtle-warning-default:var(--warning-100); --border-subtle-warning-disabled:var(--warning-100);
+  --border-subtle-yellow-default:var(--yellow-200); --border-subtle-yellow-disabled:var(--yellow-100); --border-subtle-purple-default:var(--purple-200);
+  --border-subtle-purple-disabled:var(--purple-100); --border-moderate-primary-default:var(--neutral-400); --border-moderate-invert-primary-default:var(--neutral-750);
+  --border-moderate-brand-default:var(--brand-400); --border-moderate-success-default:var(--success-300); --border-moderate-error-default:var(--error-300);
+  --border-moderate-warning-default:var(--warning-300); --border-moderate-yellow-default:var(--yellow-400); --border-moderate-purple-default:var(--purple-400);
+  --border-emphasis-primary-default:var(--neutral-0); --border-emphasis-invert-primary-default:var(--neutral-900); --border-emphasis-brand-default:var(--brand-500);
+  --border-emphasis-success-default:var(--success-500); --border-emphasis-error-default:var(--error-500); --border-emphasis-warning-default:var(--warning-500);
+  --border-emphasis-yellow-default:var(--yellow-600); --border-emphasis-purple-default:var(--purple-600);
+  /* this lab's names */
+  --ground:var(--bg-subtle-primary-default); --surface:var(--bg-subtle-secondary-default); --surface-2:var(--bg-subtle-tertiary-default);
+  --ink:var(--text-emphasis-primary-default); --ink-2:var(--text-emphasis-secondary-default); --hairline:var(--border-subtle-primary-default);
+  --hairline-2:var(--border-moderate-primary-default); --accent:var(--bg-emphasis-brand-default); --accent-ink:var(--text-emphasis-brand-default);
+  --accent-soft:var(--bg-subtle-brand-default); --accent-2:var(--text-emphasis-purple-default); --accent-2-fill:var(--bg-emphasis-purple-default);
+  --accent-2-soft:var(--bg-subtle-purple-default); --accent-3:var(--text-emphasis-yellow-default); --accent-3-fill:var(--bg-emphasis-yellow-default);
+  --accent-3-soft:var(--bg-subtle-yellow-default); --good:var(--text-emphasis-success-default); --good-soft:var(--bg-subtle-success-default);
+  --warn:var(--text-emphasis-warning-default); --warn-soft:var(--bg-subtle-warning-default); --bad:var(--text-emphasis-error-default);
+  --bad-soft:var(--bg-subtle-error-default); --focus-ring:var(--brand-300); --shadow-lift:0px 8px 24px rgba(0,0,0,.25);
+  --muted:var(--neutral-700); --overlay:rgba(255,255,255,.985); --c-red:#D63A2A; --c-green:#2E9E5B;
+  --c-blue:#2F6FD6; --c-yellow:#D4A317;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg-subtle-primary-default:var(--neutral-1000); --bg-subtle-primary-hover:var(--neutral-900); --bg-subtle-primary-disabled:var(--neutral-800);
+    --bg-subtle-invert-primary-default:var(--neutral-0); --bg-subtle-invert-primary-hover:var(--neutral-100); --bg-subtle-invert-primary-disabled:var(--neutral-750);
+    --bg-subtle-secondary-default:var(--neutral-900); --bg-subtle-invert-secondary-default:var(--neutral-100); --bg-subtle-tertiary-default:var(--neutral-800);
+    --bg-subtle-invert-tertiary-default:var(--neutral-200); --bg-subtle-brand-default:var(--brand-900); --bg-subtle-success-default:var(--success-800);
+    --bg-subtle-error-default:var(--error-900); --bg-subtle-warning-default:var(--warning-900); --bg-subtle-yellow-default:var(--yellow-900);
+    --bg-subtle-purple-default:var(--purple-800); --bg-emphasis-brand-default:var(--brand-500); --bg-emphasis-brand-hover:var(--brand-400);
+    --bg-emphasis-brand-disabled:var(--brand-800); --bg-emphasis-success-default:var(--success-500); --bg-emphasis-success-hover:var(--success-400);
+    --bg-emphasis-success-disabled:var(--success-800); --bg-emphasis-error-default:var(--error-500); --bg-emphasis-error-hover:var(--error-400);
+    --bg-emphasis-error-disabled:var(--error-800); --bg-emphasis-warning-default:var(--warning-400); --bg-emphasis-warning-hover:var(--warning-300);
+    --bg-emphasis-warning-disabled:var(--warning-800); --bg-emphasis-yellow-default:var(--yellow-500); --bg-emphasis-yellow-hover:var(--yellow-400);
+    --bg-emphasis-yellow-disabled:var(--yellow-800); --bg-emphasis-purple-default:var(--purple-600); --bg-emphasis-purple-hover:var(--purple-500);
+    --bg-emphasis-purple-disabled:var(--purple-800);
+    --text-emphasis-primary-default:var(--neutral-0); --text-emphasis-primary-disabled:var(--neutral-700); --text-emphasis-invert-primary-default:var(--neutral-900);
+    --text-emphasis-invert-primary-disabled:var(--neutral-700); --text-emphasis-secondary-default:var(--neutral-500); --text-emphasis-secondary-disabled:var(--neutral-800);
+    --text-emphasis-white-default:var(--neutral-0); --text-emphasis-white-disabled:var(--neutral-700); --text-emphasis-brand-default:var(--brand-300);
+    --text-emphasis-brand-disabled:var(--brand-600); --text-emphasis-success-default:var(--success-300); --text-emphasis-success-disabled:var(--success-600);
+    --text-emphasis-error-default:var(--error-300); --text-emphasis-error-disabled:var(--error-600); --text-emphasis-warning-default:var(--warning-300);
+    --text-emphasis-warning-disabled:var(--warning-600); --text-emphasis-yellow-default:var(--yellow-300); --text-emphasis-yellow-disabled:var(--yellow-700);
+    --text-emphasis-purple-default:var(--purple-300); --text-emphasis-purple-disabled:var(--purple-700);
+    --border-subtle-primary-default:var(--neutral-750); --border-subtle-primary-disabled:var(--neutral-800); --border-subtle-invert-primary-default:var(--neutral-300);
+    --border-subtle-invert-primary-disabled:var(--neutral-200); --border-subtle-brand-default:var(--brand-800); --border-subtle-brand-disabled:var(--brand-900);
+    --border-subtle-success-default:var(--success-700); --border-subtle-success-disabled:var(--success-900); --border-subtle-error-default:var(--error-800);
+    --border-subtle-error-disabled:var(--error-900); --border-subtle-warning-default:var(--warning-700); --border-subtle-warning-disabled:var(--warning-900);
+    --border-subtle-yellow-default:var(--yellow-800); --border-subtle-yellow-disabled:var(--yellow-900); --border-subtle-purple-default:var(--purple-700);
+    --border-subtle-purple-disabled:var(--purple-900); --border-moderate-primary-default:var(--neutral-750); --border-moderate-invert-primary-default:var(--neutral-300);
+    --border-moderate-brand-default:var(--brand-800); --border-moderate-success-default:var(--success-700); --border-moderate-error-default:var(--error-800);
+    --border-moderate-warning-default:var(--warning-700); --border-moderate-yellow-default:var(--yellow-800); --border-moderate-purple-default:var(--purple-700);
+    --border-emphasis-primary-default:var(--neutral-900); --border-emphasis-invert-primary-default:var(--neutral-0); --border-emphasis-brand-default:var(--brand-300);
+    --border-emphasis-success-default:var(--success-500); --border-emphasis-error-default:var(--error-300); --border-emphasis-warning-default:var(--warning-300);
+    --border-emphasis-yellow-default:var(--yellow-300); --border-emphasis-purple-default:var(--purple-300);
+    --muted:var(--neutral-600); --overlay:rgba(11,12,14,.985); --c-red:#F0533F; --c-green:#3DBF72;
+    --c-blue:#4C8BF5; --c-yellow:#F2C230;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg-subtle-primary-default:var(--neutral-1000); --bg-subtle-primary-hover:var(--neutral-900); --bg-subtle-primary-disabled:var(--neutral-800);
+  --bg-subtle-invert-primary-default:var(--neutral-0); --bg-subtle-invert-primary-hover:var(--neutral-100); --bg-subtle-invert-primary-disabled:var(--neutral-750);
+  --bg-subtle-secondary-default:var(--neutral-900); --bg-subtle-invert-secondary-default:var(--neutral-100); --bg-subtle-tertiary-default:var(--neutral-800);
+  --bg-subtle-invert-tertiary-default:var(--neutral-200); --bg-subtle-brand-default:var(--brand-900); --bg-subtle-success-default:var(--success-800);
+  --bg-subtle-error-default:var(--error-900); --bg-subtle-warning-default:var(--warning-900); --bg-subtle-yellow-default:var(--yellow-900);
+  --bg-subtle-purple-default:var(--purple-800); --bg-emphasis-brand-default:var(--brand-500); --bg-emphasis-brand-hover:var(--brand-400);
+  --bg-emphasis-brand-disabled:var(--brand-800); --bg-emphasis-success-default:var(--success-500); --bg-emphasis-success-hover:var(--success-400);
+  --bg-emphasis-success-disabled:var(--success-800); --bg-emphasis-error-default:var(--error-500); --bg-emphasis-error-hover:var(--error-400);
+  --bg-emphasis-error-disabled:var(--error-800); --bg-emphasis-warning-default:var(--warning-400); --bg-emphasis-warning-hover:var(--warning-300);
+  --bg-emphasis-warning-disabled:var(--warning-800); --bg-emphasis-yellow-default:var(--yellow-500); --bg-emphasis-yellow-hover:var(--yellow-400);
+  --bg-emphasis-yellow-disabled:var(--yellow-800); --bg-emphasis-purple-default:var(--purple-600); --bg-emphasis-purple-hover:var(--purple-500);
+  --bg-emphasis-purple-disabled:var(--purple-800);
+  --text-emphasis-primary-default:var(--neutral-0); --text-emphasis-primary-disabled:var(--neutral-700); --text-emphasis-invert-primary-default:var(--neutral-900);
+  --text-emphasis-invert-primary-disabled:var(--neutral-700); --text-emphasis-secondary-default:var(--neutral-500); --text-emphasis-secondary-disabled:var(--neutral-800);
+  --text-emphasis-white-default:var(--neutral-0); --text-emphasis-white-disabled:var(--neutral-700); --text-emphasis-brand-default:var(--brand-300);
+  --text-emphasis-brand-disabled:var(--brand-600); --text-emphasis-success-default:var(--success-300); --text-emphasis-success-disabled:var(--success-600);
+  --text-emphasis-error-default:var(--error-300); --text-emphasis-error-disabled:var(--error-600); --text-emphasis-warning-default:var(--warning-300);
+  --text-emphasis-warning-disabled:var(--warning-600); --text-emphasis-yellow-default:var(--yellow-300); --text-emphasis-yellow-disabled:var(--yellow-700);
+  --text-emphasis-purple-default:var(--purple-300); --text-emphasis-purple-disabled:var(--purple-700);
+  --border-subtle-primary-default:var(--neutral-750); --border-subtle-primary-disabled:var(--neutral-800); --border-subtle-invert-primary-default:var(--neutral-300);
+  --border-subtle-invert-primary-disabled:var(--neutral-200); --border-subtle-brand-default:var(--brand-800); --border-subtle-brand-disabled:var(--brand-900);
+  --border-subtle-success-default:var(--success-700); --border-subtle-success-disabled:var(--success-900); --border-subtle-error-default:var(--error-800);
+  --border-subtle-error-disabled:var(--error-900); --border-subtle-warning-default:var(--warning-700); --border-subtle-warning-disabled:var(--warning-900);
+  --border-subtle-yellow-default:var(--yellow-800); --border-subtle-yellow-disabled:var(--yellow-900); --border-subtle-purple-default:var(--purple-700);
+  --border-subtle-purple-disabled:var(--purple-900); --border-moderate-primary-default:var(--neutral-750); --border-moderate-invert-primary-default:var(--neutral-300);
+  --border-moderate-brand-default:var(--brand-800); --border-moderate-success-default:var(--success-700); --border-moderate-error-default:var(--error-800);
+  --border-moderate-warning-default:var(--warning-700); --border-moderate-yellow-default:var(--yellow-800); --border-moderate-purple-default:var(--purple-700);
+  --border-emphasis-primary-default:var(--neutral-900); --border-emphasis-invert-primary-default:var(--neutral-0); --border-emphasis-brand-default:var(--brand-300);
+  --border-emphasis-success-default:var(--success-500); --border-emphasis-error-default:var(--error-300); --border-emphasis-warning-default:var(--warning-300);
+  --border-emphasis-yellow-default:var(--yellow-300); --border-emphasis-purple-default:var(--purple-300);
+  --muted:var(--neutral-600); --overlay:rgba(11,12,14,.985); --c-red:#F0533F; --c-green:#3DBF72;
+  --c-blue:#4C8BF5; --c-yellow:#F2C230;
+}
